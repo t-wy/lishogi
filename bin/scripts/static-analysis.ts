@@ -53,6 +53,9 @@ async function exists(file: string): Promise<boolean> {
 }
 
 const baseHref = `${basePath || ''}/`;
+// The Scala layout supplies this from ctx.zoom (default 90). Without it the
+// uniboard sizing variables become invalid and the board uses a much narrower layout.
+const pageStyle = ' style="--zoom:90"';
 const asset = (file: string) => `assets/_static/${file}`;
 const cssExt = (await exists(path.join(publicDir, 'css/misc.site.min.css'))) ? 'min' : 'dev';
 const jsSuffix = (await exists(path.join(publicDir, 'js/lishogi.site.min.js'))) ? '.min' : '';
@@ -72,7 +75,7 @@ function analysisPage(): string {
     .join('\n        ');
 
   return `<!doctype html>
-<html lang="en">
+<html lang="en"${pageStyle}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -123,7 +126,7 @@ function analysisPage(): string {
 function indexPage(): string {
   const target = 'analysis/';
   return `<!doctype html>
-<html lang="en">
+<html lang="en"${pageStyle}>
 <head>
   <meta charset="utf-8">
   <base href="${escapeHtml(baseHref)}">
