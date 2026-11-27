@@ -56,6 +56,7 @@ object list {
               userTopPerf(leaderboards.kyotoshogi, PerfType.Kyotoshogi),
               userTopPerf(leaderboards.checkshogi, PerfType.Checkshogi),
               userTopPerf(leaderboards.dobutsu, PerfType.Dobutsu),
+              userTopPerf(leaderboards.dobutsu4x4, PerfType.Dobutsu4x4),
             ),
           ),
         ),

@@ -18,6 +18,8 @@ export function i18nVariant(key: string): string | undefined {
       return i18n('checkshogi');
     case 'dobutsu':
       return i18n('dobutsu');
+    case 'dobutsu4x4':
+      return i18n('dobutsu4x4');
     default:
       return undefined;
   }

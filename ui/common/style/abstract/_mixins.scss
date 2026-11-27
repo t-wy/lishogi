@@ -86,6 +86,10 @@
   .main-v-dobutsu & {
     #{$prop}: calc((100% - #{uniboard.$hands-gap}) / 5 * 3);
   }
+
+  .main-v-dobutsu4x4 & {
+    #{$prop}: calc((100% - #{uniboard.$hands-gap}) / 6 * 4);
+  }
 }
 
 @mixin hand-width($prop: width) {
@@ -98,6 +102,10 @@
 
   .main-v-dobutsu & {
     #{$prop}: calc((100% - #{uniboard.$hands-gap}) / 5 + #{uniboard.$hand-gap});
+  }
+
+  .main-v-dobutsu4x4 & {
+    #{$prop}: calc((100% - #{uniboard.$hands-gap}) / 6 + #{uniboard.$hand-gap});
   }
 }
 

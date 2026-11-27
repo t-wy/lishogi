@@ -143,4 +143,5 @@ export const variants: VariantKey[] = [
   'kyotoshogi',
   'checkshogi',
   'dobutsu',
+  'dobutsu4x4',
 ];

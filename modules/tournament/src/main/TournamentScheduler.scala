@@ -85,11 +85,12 @@ Thank you all, you rock! ありがとうございます！""",
         }
       },
       List( // yearly variant tournaments!
-        secondWeekOf(JANUARY).withDayOfWeek(WEDNESDAY) -> Minishogi,
-        secondWeekOf(APRIL).withDayOfWeek(WEDNESDAY)   -> Checkshogi,
-        secondWeekOf(MAY).withDayOfWeek(WEDNESDAY)     -> Dobutsu,
-        secondWeekOf(JUNE).withDayOfWeek(WEDNESDAY)    -> Annanshogi,
-        secondWeekOf(AUGUST).withDayOfWeek(WEDNESDAY)  -> Kyotoshogi,
+        secondWeekOf(JANUARY).withDayOfWeek(WEDNESDAY)   -> Minishogi,
+        secondWeekOf(APRIL).withDayOfWeek(WEDNESDAY)     -> Checkshogi,
+        secondWeekOf(MAY).withDayOfWeek(WEDNESDAY)       -> Dobutsu,
+        secondWeekOf(JUNE).withDayOfWeek(WEDNESDAY)      -> Annanshogi,
+        secondWeekOf(AUGUST).withDayOfWeek(WEDNESDAY)    -> Kyotoshogi,
+        secondWeekOf(SEPTEMBER).withDayOfWeek(WEDNESDAY) -> Dobutsu4x4,
       ).flatMap { case (day, variant) =>
         at(day, 17) filter farFuture.isAfter map { date =>
           Schedule(Format.Arena, Yearly, Fast, variant, date).plan
@@ -112,6 +113,7 @@ Thank you all, you rock! ありがとうございます！""",
             month.firstWeek.withDayOfWeek(WEDNESDAY) -> Annanshogi,
             month.firstWeek.withDayOfWeek(THURSDAY)  -> Kyotoshogi,
             month.firstWeek.withDayOfWeek(FRIDAY)    -> Checkshogi,
+            month.firstWeek.withDayOfWeek(SATURDAY)  -> Dobutsu4x4,
           ).flatMap { case (day, variant) =>
             at(day, 17) map { date =>
               Schedule(Format.Arena, Monthly, Fast, variant, date).plan
@@ -136,6 +138,7 @@ Thank you all, you rock! ありがとうございます！""",
             month.thirdWeek.withDayOfWeek(WEDNESDAY) -> Annanshogi,
             month.thirdWeek.withDayOfWeek(THURSDAY)  -> Kyotoshogi,
             month.thirdWeek.withDayOfWeek(FRIDAY)    -> Checkshogi,
+            month.thirdWeek.withDayOfWeek(SATURDAY)  -> Dobutsu4x4,
           ).flatMap { case (day, variant) =>
             at(day, 16) map { date =>
               Schedule(Format.Arena, Shield, Fast, variant, date) plan {

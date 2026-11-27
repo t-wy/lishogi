@@ -13,6 +13,7 @@ case class Perfs(
     kyotoshogi: Perf,
     checkshogi: Perf,
     dobutsu: Perf,
+    dobutsu4x4: Perf,
     realTime: Perf,
     correspondence: Perf,
     puzzle: Perf,
@@ -28,6 +29,7 @@ case class Perfs(
       "kyotoshogi"     -> kyotoshogi,
       "checkshogi"     -> checkshogi,
       "dobutsu"        -> dobutsu,
+      "dobutsu4x4"     -> dobutsu4x4,
       "realTime"       -> realTime,
       "correspondence" -> correspondence,
       "puzzle"         -> puzzle,
@@ -91,6 +93,7 @@ case class Perfs(
     "kyotoshogi"     -> kyotoshogi,
     "checkshogi"     -> checkshogi,
     "dobutsu"        -> dobutsu,
+    "dobutsu4x4"     -> dobutsu4x4,
     "puzzle"         -> puzzle,
   )
 
@@ -106,6 +109,7 @@ case class Perfs(
       case PerfType.Kyotoshogi     => kyotoshogi
       case PerfType.Checkshogi     => checkshogi
       case PerfType.Dobutsu        => dobutsu
+      case PerfType.Dobutsu4x4     => dobutsu4x4
       case PerfType.Puzzle         => puzzle
     }
 
@@ -128,6 +132,7 @@ case object Perfs {
       kyotoshogi = p,
       checkshogi = p,
       dobutsu = p,
+      dobutsu4x4 = p,
       realTime = p,
       correspondence = p,
       puzzle = p,
@@ -149,6 +154,7 @@ case object Perfs {
         kyotoshogi = perf("kyotoshogi"),
         checkshogi = perf("checkshogi"),
         dobutsu = perf("dobutsu"),
+        dobutsu4x4 = perf("dobutsu4x4"),
         realTime = perf("realTime"),
         correspondence = perf("correspondence"),
         puzzle = perf("puzzle"),
@@ -167,6 +173,7 @@ case object Perfs {
         "kyotoshogi"     -> notNew(o.kyotoshogi),
         "checkshogi"     -> notNew(o.checkshogi),
         "dobutsu"        -> notNew(o.dobutsu),
+        "dobutsu4x4"     -> notNew(o.dobutsu4x4),
         "realTime"       -> notNew(o.realTime),
         "correspondence" -> notNew(o.correspondence),
         "puzzle"         -> notNew(o.puzzle),
@@ -184,6 +191,7 @@ case object Perfs {
       kyotoshogi: List[User.LightPerf],
       checkshogi: List[User.LightPerf],
       dobutsu: List[User.LightPerf],
+      dobutsu4x4: List[User.LightPerf],
   )
 
 }

@@ -115,6 +115,12 @@ sg-squares {
     }
   }
 
+  &.d-4x4 {
+    &.preload sg-squares {
+      background-size: calc(100% / 4) calc(100% / 4);
+    }
+  }
+
   &.d-12x12 {
     sg-squares sq {
       &:nth-child(53),
@@ -447,7 +453,8 @@ sg-squares {
 }
 
 .dobutsu,
-.v-dobutsu {
+.v-dobutsu,
+.v-dobutsu4x4 {
   .orientation-gote sg-board {
     background-image: url('../images/boards/dobutsu_flip.png');
   }
@@ -506,6 +513,35 @@ sg-squares {
 
     .orientation-gote & {
       background-image: url('../images/boards/dobutsu_flip.png');
+    }
+  }
+
+  .coords-edge &.main-board .sg-wrap {
+    border: 2px solid transparent;
+
+    sg-board,
+    sg-hand {
+      outline: 2px solid #bb645c;
+    }
+  }
+}
+
+.v-dobutsu4x4 {
+  sg-board {
+    background-image: url('../images/boards/dobutsu4x4.svg');
+  }
+
+  .orientation-gote sg-board {
+    background-image: url('../images/boards/dobutsu4x4.svg');
+  }
+
+  @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
+    sg-hand {
+      background-image: url('../images/boards/dobutsu4x4.svg');
+    }
+
+    .orientation-gote sg-hand {
+      background-image: url('../images/boards/dobutsu4x4.svg');
     }
   }
 

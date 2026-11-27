@@ -256,6 +256,8 @@ paths:
               - annanshogi
               - kyotoshogi
               - checkshogi
+              - dobutsu
+              - dobutsu4x4
           required: true
       responses:
         "200":
@@ -3631,6 +3633,8 @@ components:
         - annanshogi
         - kyotoshogi
         - checkshogi
+        - dobutsu
+        - dobutsu4x4
       example: standard
       default: standard
 
@@ -3660,6 +3664,8 @@ components:
         - annanshogi
         - kyotoshogi
         - checkshogi
+        - dobutsu
+        - dobutsu4x4
 
     Clock:
       type: object
@@ -4816,7 +4822,9 @@ components:
         "chushogi": [],
         "annanshogi": [],
         "kyotoshogi": [],
-        "checkshogi": []
+        "checkshogi": [],
+        "dobutsu": [],
+        "dobutsu4x4": []
       }
 
     Leaderboard:

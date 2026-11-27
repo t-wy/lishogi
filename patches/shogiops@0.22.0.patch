@@ -1,0 +1,280 @@
+diff --git a/dist/compat.js b/dist/compat.js
+index 7099ea045b0e22c3160baacc94a9d6ef18214e58..e5818d9f5f16f49cbd1f2d753e1d50721262ab01 100644
+--- a/dist/compat.js
++++ b/dist/compat.js
+@@ -93,7 +93,7 @@ export function parseFairyUsi(usi, rules) {
+             return parseUsi(`${usi.slice(0, -1)}+`);
+     }
+     // drops: C*2b == P*2b
+-    else if (rules === 'dobutsu') {
++    else if (rules === 'dobutsu' || rules === 'dobutsu4x4') {
+         const roles = {
+             g: 'r',
+             G: 'R',
+diff --git a/dist/constants.d.ts b/dist/constants.d.ts
+index a7f304704386cc5345c5cde8ce6051fb994bdc9a..910ac9fdfbe5e9190640f098b367aabf7d1b6bf7 100644
+--- a/dist/constants.d.ts
++++ b/dist/constants.d.ts
+@@ -3,5 +3,5 @@ export declare const RANK_NAMES: readonly ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h
+ export declare const COLORS: readonly ['sente', 'gote'];
+ export declare const ROLES: readonly ['lance', 'knight', 'silver', 'gold', 'king', 'bishop', 'rook', 'pawn', 'tokin', 'promotedlance', 'promotedsilver', 'promotedknight', 'horse', 'dragon', 'promotedpawn', 'leopard', 'copper', 'elephant', 'chariot', 'tiger', 'kirin', 'phoenix', 'sidemover', 'verticalmover', 'lion', 'queen', 'gobetween', 'whitehorse', 'lionpromoted', 'queenpromoted', 'bishoppromoted', 'sidemoverpromoted', 'verticalmoverpromoted', 'rookpromoted', 'prince', 'whale', 'horsepromoted', 'elephantpromoted', 'stag', 'boar', 'ox', 'falcon', 'eagle', 'dragonpromoted'];
+ export declare const RESULTS: readonly ['checkmate', 'stalemate', 'draw', 'bareKing', 'kingsLost', 'tryRule', 'check'];
+-export declare const RULES: readonly ['standard', 'minishogi', 'chushogi', 'annanshogi', 'kyotoshogi', 'checkshogi', 'dobutsu'];
++export declare const RULES: readonly ['standard', 'minishogi', 'chushogi', 'annanshogi', 'kyotoshogi', 'checkshogi', 'dobutsu', 'dobutsu4x4'];
+ //# sourceMappingURL=constants.d.ts.map
+\ No newline at end of file
+diff --git a/dist/constants.js b/dist/constants.js
+index 80d0d7f08e7b6530f9089b10620dc4c6c1e243d0..26ffefa39a7997f693dfe0451ff1da009111c6ed 100644
+--- a/dist/constants.js
++++ b/dist/constants.js
+@@ -99,5 +99,6 @@ export const RULES = [
+     'kyotoshogi',
+     'checkshogi',
+     'dobutsu',
++    'dobutsu4x4',
+ ];
+ //# sourceMappingURL=constants.js.map
+\ No newline at end of file
+diff --git a/dist/notation/game/kif.js b/dist/notation/game/kif.js
+index 4807eaf7152f869b8c96cea3df4269b0bccfa94b..aeba0b634895de95ab06fde6d538f2721d81fea8 100644
+--- a/dist/notation/game/kif.js
++++ b/dist/notation/game/kif.js
+@@ -95,6 +95,8 @@ function defaultHandicap(rules) {
+             return '中将棋';
+         case 'dobutsu':
+             return 'どうぶつしょうぎ';
++        case 'dobutsu4x4':
++            return 'どうぶつしょうぎ4x4';
+         case 'annanshogi':
+             return '安南将棋';
+         case 'kyotoshogi':
+@@ -154,6 +156,8 @@ function parseKifPositionHeader(kif, rulesOpt) {
+ function detectRules(lines, tag) {
+     if (lines === 12 || (defined(tag) && tag.startsWith('手合割：中将棋')))
+         return 'chushogi';
++    else if (defined(tag) && tag.startsWith('手合割：どうぶつしょうぎ4x4'))
++        return 'dobutsu4x4';
+     else if (defined(tag) && tag.startsWith('手合割：どうぶつしょうぎ'))
+         return 'dobutsu';
+     else if ((!defined(lines) || lines === 0 || lines === 5) &&
+diff --git a/dist/notation/util.js b/dist/notation/util.js
+index d2611ac25f0748734f30f2764b0068f6bdac8ab4..e722228cd3d5d81555fc303322d8ad539fe3a39e 100644
+--- a/dist/notation/util.js
++++ b/dist/notation/util.js
+@@ -8,7 +8,7 @@ export function aimingAt(pos, pieces, to) {
+     return ambs;
+ }
+ export function roleToWestern(rules) {
+-    if (rules === 'dobutsu')
++    if (rules === 'dobutsu' || rules === 'dobutsu4x4')
+         return doubutsuRoleToWestern;
+     return (role) => {
+         switch (role) {
+@@ -143,7 +143,7 @@ export function roleKanjiDuplicates(rules) {
+         return () => [];
+ }
+ export function roleToKanji(rules) {
+-    if (rules === 'dobutsu')
++    if (rules === 'dobutsu' || rules === 'dobutsu4x4')
+         return doubutsuRoleToKanji;
+     return (role) => {
+         switch (role) {
+@@ -248,7 +248,7 @@ function doubutsuRoleToKanji(role) {
+     }
+ }
+ export function roleToBoardKanji(rules) {
+-    if (rules === 'dobutsu')
++    if (rules === 'dobutsu' || rules === 'dobutsu4x4')
+         return doubutsuRoleToBoardKanji;
+     return (role) => {
+         switch (role) {
+@@ -300,7 +300,7 @@ function doubutsuRoleToBoardKanji(role) {
+     }
+ }
+ export function roleToFullKanji(rules) {
+-    if (rules === 'dobutsu')
++    if (rules === 'dobutsu' || rules === 'dobutsu4x4')
+         return doubutsuRoleToKanji;
+     return (role) => {
+         switch (role) {
+@@ -614,6 +614,8 @@ export function filesByRules(rules) {
+             return '  ５ ４ ３ ２ １';
+         case 'dobutsu':
+             return '  ３ ２ １';
++        case 'dobutsu4x4':
++            return '  ４ ３ ２ １';
+         default:
+             return '  ９ ８ ７ ６ ５ ４ ３ ２ １';
+     }
+diff --git a/dist/position/rules/dobutsu.d.ts b/dist/position/rules/dobutsu.d.ts
+index 4bc2e8c696a2589f2fb9465e36e093d4e932c363..76ff67bd392af29158d9e71d364b9d4ecd4d191f 100644
+--- a/dist/position/rules/dobutsu.d.ts
++++ b/dist/position/rules/dobutsu.d.ts
+@@ -1,11 +1,11 @@
+ import type { Result } from '@badrap/result';
+ import { SquareSet } from '../../square-set.js';
+-import type { Color, Outcome, Piece, Setup, Square } from '../../types.js';
++import type { Color, Outcome, Piece, Rules, Setup, Square } from '../../types.js';
+ import type { Context, PositionError } from '../position.js';
+ import { Position } from '../position.js';
+ export declare class Dobutsu extends Position {
+     private constructor();
+-    static from(setup: Setup, strict: boolean): Result<Dobutsu, PositionError>;
++    static from(setup: Setup, strict: boolean, rules?: Rules): Result<Dobutsu, PositionError>;
+     validation: {
+         doublePawn: boolean;
+         oppositeCheck: boolean;
+diff --git a/dist/position/rules/dobutsu.js b/dist/position/rules/dobutsu.js
+index d4ceeb26be9462ce99d63c3567f249bceea08f11..925d90f77eabcfbb019fb18a836882e10a22d3a6 100644
+--- a/dist/position/rules/dobutsu.js
++++ b/dist/position/rules/dobutsu.js
+@@ -4,8 +4,8 @@ import { defined, opposite } from '../../util.js';
+ import { Position } from '../position.js';
+ import { fullSquareSet, promotionZone } from '../util.js';
+ export class Dobutsu extends Position {
+-    constructor(setup) {
+-        super('dobutsu', setup);
++    constructor(setup, rules = 'dobutsu') {
++        super(rules, setup);
+         this.validation = {
+             doublePawn: false,
+             oppositeCheck: false,
+@@ -13,8 +13,8 @@ export class Dobutsu extends Position {
+             maxNumberOfRoyalPieces: 1,
+         };
+     }
+-    static from(setup, strict) {
+-        const pos = new Dobutsu(setup);
++    static from(setup, strict, rules = 'dobutsu') {
++        const pos = new Dobutsu(setup, rules);
+         return pos.validate(strict).map((_) => pos);
+     }
+     squareAttackers(square, attacker, _occupied) {
+diff --git a/dist/position/setup.d.ts b/dist/position/setup.d.ts
+index 1926e8f16563102dee66076b7a732a2ae0448e35..6dacd2deeb8c900962aa5eb1470cd6d3451b0630 100644
+--- a/dist/position/setup.d.ts
++++ b/dist/position/setup.d.ts
+@@ -16,6 +16,7 @@ export interface RulesTypeMap {
+     kyotoshogi: Kyotoshogi;
+     checkshogi: Checkshogi;
+     dobutsu: Dobutsu;
++    dobutsu4x4: Dobutsu;
+ }
+ export declare function initializePosition<R extends keyof RulesTypeMap>(rules: R, setup: Setup, strict: boolean): Result<RulesTypeMap[R], PositionError>;
+ //# sourceMappingURL=setup.d.ts.map
+\ No newline at end of file
+diff --git a/dist/position/setup.js b/dist/position/setup.js
+index 54bbc7a2bc50ca4a14cf9751438327f5adfb6f1b..2947cb554047a8f7b425a18bc76154f3b31702b9 100644
+--- a/dist/position/setup.js
++++ b/dist/position/setup.js
+@@ -19,6 +19,8 @@ export function initializePosition(rules, setup, strict) {
+             return Checkshogi.from(setup, strict);
+         case 'dobutsu':
+             return Dobutsu.from(setup, strict);
++        case 'dobutsu4x4':
++            return Dobutsu.from(setup, strict, 'dobutsu4x4');
+         default:
+             return Shogi.from(setup, strict);
+     }
+diff --git a/dist/position/util.js b/dist/position/util.js
+index 8ae4f44a8e985bc630f19e0175c5547d3c4b99e1..85069e2fd63751b785787d58ba2504853df489b6 100644
+--- a/dist/position/util.js
++++ b/dist/position/util.js
+@@ -107,6 +107,7 @@ export function allRoles(rules) {
+         case 'kyotoshogi':
+             return ['rook', 'pawn', 'silver', 'bishop', 'gold', 'knight', 'lance', 'tokin', 'king'];
+         case 'dobutsu':
++        case 'dobutsu4x4':
+             return ['king', 'rook', 'bishop', 'pawn', 'tokin'];
+         default:
+             return [
+@@ -137,6 +138,7 @@ export function handRoles(rules) {
+         case 'kyotoshogi':
+             return ['tokin', 'gold', 'silver', 'pawn'];
+         case 'dobutsu':
++        case 'dobutsu4x4':
+             return ['rook', 'bishop', 'pawn'];
+         default:
+             return ['rook', 'bishop', 'gold', 'silver', 'knight', 'lance', 'pawn'];
+@@ -170,6 +172,7 @@ export function promotableRoles(rules) {
+         case 'kyotoshogi':
+             return ['rook', 'pawn', 'silver', 'bishop', 'gold', 'knight', 'lance', 'tokin'];
+         case 'dobutsu':
++        case 'dobutsu4x4':
+             return ['pawn'];
+         default:
+             return ['pawn', 'lance', 'knight', 'silver', 'bishop', 'rook'];
+@@ -186,6 +189,8 @@ export function fullSquareSet(rules) {
+             return new SquareSet([0x1f001f, 0x1f001f, 0x1f, 0x0, 0x0, 0x0, 0x0, 0x0]);
+         case 'dobutsu':
+             return new SquareSet([0x70007, 0x70007, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]);
++        case 'dobutsu4x4':
++            return new SquareSet([0xf000f, 0xf000f, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]);
+         default:
+             return new SquareSet([0x1ff01ff, 0x1ff01ff, 0x1ff01ff, 0x1ff01ff, 0x1ff, 0x0, 0x0, 0x0]);
+     }
+@@ -199,6 +204,7 @@ export function promote(rules) {
+         case 'kyotoshogi':
+             return kyotoshogiPromote;
+         case 'dobutsu':
++        case 'dobutsu4x4':
+             return dobutsuPromote;
+         default:
+             return standardPromote;
+@@ -213,6 +219,7 @@ export function unpromote(rules) {
+         case 'kyotoshogi':
+             return kyotoshogiPromote;
+         case 'dobutsu':
++        case 'dobutsu4x4':
+             return dobutsuUnpromote;
+         default:
+             return standardUnpromote;
+@@ -244,6 +251,10 @@ export function promotionZone(rules) {
+             return (color) => color === 'sente'
+                 ? new SquareSet([0x7, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0])
+                 : new SquareSet([0x0, 0x70000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]);
++        case 'dobutsu4x4':
++            return (color) => color === 'sente'
++                ? new SquareSet([0xf, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0])
++                : new SquareSet([0x0, 0xf0000, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0]);
+         default:
+             return (color) => color === 'sente'
+                 ? new SquareSet([0x1ff01ff, 0x1ff, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0])
+@@ -259,6 +270,8 @@ export function dimensions(rules) {
+             return { files: 5, ranks: 5 };
+         case 'dobutsu':
+             return { files: 3, ranks: 4 };
++        case 'dobutsu4x4':
++            return { files: 4, ranks: 4 };
+         default:
+             return { files: 9, ranks: 9 };
+     }
+diff --git a/dist/sfen.js b/dist/sfen.js
+index a4fcfb89996a207b19c63d2a5b746ede5ca04025..262cedeeda1bac1335e1ceeb5bb42a794bb011d1 100644
+--- a/dist/sfen.js
++++ b/dist/sfen.js
+@@ -26,6 +26,8 @@ export function initialSfen(rules) {
+             return 'pgkst/5/5/5/TSKGP b - 1';
+         case 'dobutsu':
+             return 'rkb/1p1/1P1/BKR b - 1';
++        case 'dobutsu4x4':
++            return 'prkb/4/4/BKRP b - 1';
+         default:
+             return 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1';
+     }
+@@ -39,6 +41,7 @@ export function roleToForsyth(rules) {
+         case 'kyotoshogi':
+             return kyotoshogiRoleToForsyth;
+         case 'dobutsu':
++        case 'dobutsu4x4':
+             return dobutsuRoleToForsyth;
+         default:
+             return standardRoleToForsyth;
+@@ -53,6 +56,7 @@ export function forsythToRole(rules) {
+         case 'kyotoshogi':
+             return kyotoshogiForsythToRole;
+         case 'dobutsu':
++        case 'dobutsu4x4':
+             return dobutsuForsythToRole;
+         default:
+             return standardForsythToRole;

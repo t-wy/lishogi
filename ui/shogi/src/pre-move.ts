@@ -18,7 +18,7 @@ export function premove(variant: VariantKey): (key: Key, pieces: Pieces) => Key[
       const keySquare = parseSquareName(key);
       return Array.from(
         attacks(attackingPiece, keySquare, SquareSet.empty()).intersect(
-          variant === 'dobutsu'
+          variant === 'dobutsu' || variant === 'dobutsu4x4'
             ? kingAttacks(keySquare).intersect(fullSquareSet(variant))
             : fullSquareSet(variant),
         ),

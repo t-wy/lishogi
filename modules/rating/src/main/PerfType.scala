@@ -74,6 +74,13 @@ object PerfType {
         icon = Icons.dobutsu,
       )
 
+  case object Dobutsu4x4
+      extends PerfType(
+        18,
+        key = "dobutsu4x4",
+        icon = Icons.dobutsu,
+      )
+
   case object Puzzle
       extends PerfType(
         20,
@@ -90,6 +97,7 @@ object PerfType {
     Kyotoshogi,
     Checkshogi,
     Dobutsu,
+    Dobutsu4x4,
     Puzzle,
   )
   private val byKeyMap = all map { p =>
@@ -117,6 +125,7 @@ object PerfType {
     Kyotoshogi,
     Checkshogi,
     Dobutsu,
+    Dobutsu4x4,
   )
   val leaderboardable: List[PerfType] = List(
     RealTime,
@@ -127,6 +136,7 @@ object PerfType {
     Kyotoshogi,
     Checkshogi,
     Dobutsu,
+    Dobutsu4x4,
   )
   val variants: List[PerfType] = List(Minishogi, Chushogi, Annanshogi, Kyotoshogi, Checkshogi)
   val standard: List[PerfType] = List(RealTime, Correspondence)
@@ -137,6 +147,7 @@ object PerfType {
       case Annanshogi => shogi.variant.Annanshogi
       case Checkshogi => shogi.variant.Checkshogi
       case Dobutsu    => shogi.variant.Dobutsu
+      case Dobutsu4x4 => shogi.variant.Dobutsu4x4
       case Chushogi   => shogi.variant.Chushogi
       case Minishogi  => shogi.variant.Minishogi
       case _          => shogi.variant.Standard
@@ -147,6 +158,7 @@ object PerfType {
       case shogi.variant.Kyotoshogi => Kyotoshogi.some
       case shogi.variant.Annanshogi => Annanshogi.some
       case shogi.variant.Dobutsu    => Dobutsu.some
+      case shogi.variant.Dobutsu4x4 => Dobutsu4x4.some
       case shogi.variant.Checkshogi => Checkshogi.some
       case shogi.variant.Chushogi   => Chushogi.some
       case shogi.variant.Minishogi  => Minishogi.some
@@ -164,6 +176,7 @@ object PerfType {
       case Kyotoshogi     => I18nKeys.kyotoshogi.txt()
       case Checkshogi     => I18nKeys.checkshogi.txt()
       case Dobutsu        => I18nKeys.dobutsu.txt()
+      case Dobutsu4x4     => I18nKeys.dobutsu4x4.txt()
     }
 
 }

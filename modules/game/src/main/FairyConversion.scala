@@ -8,11 +8,11 @@ import shogi.variant.Variant
 object FairyConversion {
 
   def validVariant(variant: Variant): Boolean =
-    variant.kyotoshogi || variant.dobutsu
+    variant.kyotoshogi || variant.dobutsu || variant.dobutsu4x4
 
   def makeFairySfen(variant: Variant, sfen: Sfen): Option[Sfen] =
     if (variant.kyotoshogi) Kyoto.makeFairySfen(sfen).some
-    else if (variant.dobutsu) Dobutsu.makeFairySfen(sfen).some
+    else if (variant.dobutsu || variant.dobutsu4x4) Dobutsu.makeFairySfen(sfen).some
     else none
 
   def makeFairyUsiList(
@@ -21,12 +21,12 @@ object FairyConversion {
       initialSfen: Option[Sfen],
   ): Option[List[String]] =
     if (variant.kyotoshogi) Kyoto.makeFairyUsiList(usiList, initialSfen).some
-    else if (variant.dobutsu) Dobutsu.makeFairyUsiList(usiList).some
+    else if (variant.dobutsu || variant.dobutsu4x4) Dobutsu.makeFairyUsiList(usiList).some
     else none
 
   def readFairyUsi(variant: Variant, usiStr: String): Option[Usi] =
     if (variant.kyotoshogi) Kyoto.readFairyUsi(usiStr)
-    else if (variant.dobutsu) Dobutsu.readFairyUsi(usiStr)
+    else if (variant.dobutsu || variant.dobutsu4x4) Dobutsu.readFairyUsi(usiStr)
     else none
 
   object Kyoto {

@@ -130,5 +130,9 @@
     &:has(.v-dobutsu) {
       max-width: calc(100vh / 6 * 3 / 12 * 11 - #{uniboard.$hand-gap} - #{$space-around});
     }
+
+    &:has(.v-dobutsu4x4) {
+      max-width: calc(100vh / 6 * 4 / 12 * 11 - #{uniboard.$hand-gap} - #{$space-around});
+    }
   }
 }

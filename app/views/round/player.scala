@@ -84,7 +84,7 @@ object player {
   private def proPieceSetOverride(
       variant: shogi.variant.Variant,
   )(implicit ctx: Context): Option[Frag] =
-    if (variant.dobutsu)
+    if (variant.dobutsu || variant.dobutsu4x4)
       !ctx.currentDobutsuPieceSet.pro ?? dobutsuPieceSprite(lila.pref.DobutsuPieceSet.default).some
     else if (variant.kyotoshogi)
       !ctx.currentKyoPieceSet.pro ?? kyoPieceSprite(lila.pref.KyoPieceSet.default).some

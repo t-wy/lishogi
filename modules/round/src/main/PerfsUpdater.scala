@@ -40,6 +40,8 @@ final class PerfsUpdater(
           perfType match {
             case PT.Dobutsu =>
               updateRatings(ratingsSente.dobutsu, ratingsGote.dobutsu, result)
+            case PT.Dobutsu4x4 =>
+              updateRatings(ratingsSente.dobutsu4x4, ratingsGote.dobutsu4x4, result)
             case PT.Checkshogi =>
               updateRatings(ratingsSente.checkshogi, ratingsGote.checkshogi, result)
             case PT.Kyotoshogi =>
@@ -88,6 +90,7 @@ final class PerfsUpdater(
       kyotoshogi: Rating,
       checkshogi: Rating,
       dobutsu: Rating,
+      dobutsu4x4: Rating,
       realTime: Rating,
       correspondence: Rating,
   )
@@ -100,6 +103,7 @@ final class PerfsUpdater(
       kyotoshogi = perfs.kyotoshogi.toRating,
       checkshogi = perfs.checkshogi.toRating,
       dobutsu = perfs.dobutsu.toRating,
+      dobutsu4x4 = perfs.dobutsu4x4.toRating,
       realTime = perfs.realTime.toRating,
       correspondence = perfs.correspondence.toRating,
     )
@@ -145,6 +149,11 @@ final class PerfsUpdater(
           kyotoshogi = addRatingIf(game.variant.kyotoshogi, perfs.kyotoshogi, ratings.kyotoshogi),
           checkshogi = addRatingIf(game.variant.checkshogi, perfs.checkshogi, ratings.checkshogi),
           dobutsu = addRatingIf(game.variant.dobutsu, perfs.dobutsu, ratings.dobutsu),
+          dobutsu4x4 = addRatingIf(
+            game.variant.dobutsu4x4,
+            perfs.dobutsu4x4,
+            ratings.dobutsu4x4,
+          ),
           realTime = addRatingIf(isStd && game.hasClock, perfs.realTime, ratings.realTime),
           correspondence = addRatingIf(
             isStd && game.isCorrespondence,
@@ -160,6 +169,7 @@ final class PerfsUpdater(
           kyotoshogi = r(PT.Kyotoshogi, perfs.kyotoshogi, perfs1.kyotoshogi),
           checkshogi = r(PT.Checkshogi, perfs.checkshogi, perfs1.checkshogi),
           dobutsu = r(PT.Dobutsu, perfs.dobutsu, perfs1.dobutsu),
+          dobutsu4x4 = r(PT.Dobutsu4x4, perfs.dobutsu4x4, perfs1.dobutsu4x4),
           realTime = r(PT.RealTime, perfs.realTime, perfs1.realTime),
           correspondence = r(PT.Correspondence, perfs.correspondence, perfs1.correspondence),
         )

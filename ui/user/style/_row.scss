@@ -44,7 +44,7 @@
       }
     }
 
-    &:has(.v-dobutsu) {
+    &:has(.v-dobutsu, .v-dobutsu4x4) {
       flex: 0 0 10rem;
       margin-right: calc(1em + 3rem);
       margin-left: 3rem;

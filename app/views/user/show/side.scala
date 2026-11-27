@@ -76,6 +76,7 @@ object side {
         showNonEmptyPerf(u.perfs.kyotoshogi, PerfType.Kyotoshogi),
         showNonEmptyPerf(u.perfs.checkshogi, PerfType.Checkshogi),
         showNonEmptyPerf(u.perfs.dobutsu, PerfType.Dobutsu),
+        showNonEmptyPerf(u.perfs.dobutsu4x4, PerfType.Dobutsu4x4),
         br,
         u.noBot option showPerf(u.perfs.puzzle, PerfType.Puzzle),
         (u.noBot && u.perfs.storm.nonEmpty) option showStorm(u.perfs.storm, u),

@@ -70,7 +70,9 @@ export default function status(
     case 'unknownFinish':
       return i18n('finished');
     case 'royalsLost':
-      return variant === 'dobutsu' ? i18n('lionCaptured') : i18n('royalsLost');
+      return variant === 'dobutsu' || variant === 'dobutsu4x4'
+        ? i18n('lionCaptured')
+        : i18n('royalsLost');
     case 'bareKing':
       return i18n('bareKing');
     case 'specialVariantEnd':

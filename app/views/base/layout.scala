@@ -368,6 +368,7 @@ object layout {
           fontsPreload,
           defaultBoardPreload,
           variant.exists(_.dobutsu) option boardPreload("dobutsu.png"),
+          variant.exists(_.dobutsu4x4) option boardPreload("dobutsu4x4.svg"),
           manifests,
           jsLicense,
           canonicalPath.ifTrue(robots).map(canonical),

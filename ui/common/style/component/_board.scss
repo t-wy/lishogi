@@ -44,6 +44,14 @@
     }
   }
 
+  &.v-dobutsu4x4 {
+    padding-bottom: calc(100% / 11 * 12 / 4 * 6 + #{uniboard.$hands-gap});
+
+    .sg-wrap {
+      grid-template-rows: 1fr 4fr 1fr;
+    }
+  }
+
   &.v-chushogi {
     padding-bottom: calc(100% / 11 * 12);
 
@@ -86,6 +94,15 @@
       }
     }
 
+    &.v-dobutsu4x4 {
+      padding-bottom: calc((100% - #{uniboard.$hands-gap}) / 6 * 4 / 11 * 12);
+
+      .sg-wrap {
+        grid-template-columns: 1fr 4fr 1fr;
+        grid-template-rows: auto;
+      }
+    }
+
     &.v-chushogi {
       justify-self: center;
       width: calc((100% - #{uniboard.$hands-gap}) / 12 * 9 / 11 * 12);
@@ -108,6 +125,10 @@
 
   &.v-dobutsu {
     padding-bottom: calc(100% / 11 * 12 / 3 * 6 + #{uniboard.$hands-gap});
+  }
+
+  &.v-dobutsu4x4 {
+    padding-bottom: calc(100% / 11 * 12 / 4 * 6 + #{uniboard.$hands-gap});
   }
 
   .sg-wrap {

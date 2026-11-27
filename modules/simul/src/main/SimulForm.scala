@@ -103,6 +103,7 @@ object SimulForm {
               shogi.variant.Kyotoshogi.id,
               shogi.variant.Checkshogi.id,
               shogi.variant.Dobutsu.id,
+              shogi.variant.Dobutsu4x4.id,
             ) contains _,
           )
         }.verifying("At least one variant", _.nonEmpty),

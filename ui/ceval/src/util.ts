@@ -10,10 +10,10 @@ export function renderEval(e: number): string {
   return (e > 0 ? '+' : '') + e.toFixed(1);
 }
 
-export const unsupportedVariants: VariantKey[] = ['chushogi', 'annanshogi'];
+export const unsupportedVariants: VariantKey[] = ['chushogi', 'annanshogi', 'dobutsu4x4'];
 
 export function invalidPosition(pos: Position): boolean {
-  if (pos.rules === 'dobutsu') {
+  if (pos.rules === 'dobutsu' || pos.rules === 'dobutsu4x4') {
     // Fail - if we are in check and all moves lead to check
     if (pos.isCheck()) {
       const allMoves = pos.allMoveDests();

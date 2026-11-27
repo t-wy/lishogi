@@ -117,6 +117,12 @@ object Tv {
           icon = P.Dobutsu.icon,
           filters = Seq(variant(V.Dobutsu), someHuman),
         )
+    case object Dobutsu4x4
+        extends Channel(
+          key = V.Dobutsu4x4.key,
+          icon = P.Dobutsu4x4.icon,
+          filters = Seq(variant(V.Dobutsu4x4), someHuman),
+        )
     case object Computer
         extends Channel(
           key = "computer",
@@ -132,6 +138,7 @@ object Tv {
       Kyotoshogi,
       Checkshogi,
       Dobutsu,
+      Dobutsu4x4,
       Computer,
     )
     val byKey = all.map { c =>

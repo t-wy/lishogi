@@ -47,6 +47,7 @@ trait ShogiHelper { self: I18nHelper =>
       case shogi.variant.Kyotoshogi => trans.kyotoshogi.txt()
       case shogi.variant.Checkshogi => trans.checkshogi.txt()
       case shogi.variant.Dobutsu    => trans.dobutsu.txt()
+      case shogi.variant.Dobutsu4x4 => trans.dobutsu4x4.txt()
       case _                        => trans.shogi.txt()
     }
 
@@ -58,6 +59,7 @@ trait ShogiHelper { self: I18nHelper =>
       case shogi.variant.Kyotoshogi => trans.kyotoshogiDescription.txt()
       case shogi.variant.Checkshogi => trans.checkshogiDescription.txt()
       case shogi.variant.Dobutsu    => trans.dobutsuDescription.txt()
+      case shogi.variant.Dobutsu4x4 => trans.dobutsu4x4Description.txt()
       case _                        => trans.standardDescription.txt()
     }
 
@@ -69,6 +71,7 @@ trait ShogiHelper { self: I18nHelper =>
       case shogi.variant.Kyotoshogi => Icons.kyotoshogi
       case shogi.variant.Checkshogi => Icons.checkshogi
       case shogi.variant.Dobutsu    => Icons.dobutsu
+      case shogi.variant.Dobutsu4x4 => Icons.dobutsu
       case _                        => Icons.standard
     }
 
@@ -85,7 +88,9 @@ trait ShogiHelper { self: I18nHelper =>
       case shogi.Status.Impasse27      => trans.impasse.txt()
       case shogi.Status.PerpetualCheck => trans.perpetualCheck.txt()
       case shogi.Status.RoyalsLost =>
-        if (variant.exists(_.dobutsu)) trans.lionCaptured.txt() else trans.royalsLost.txt()
+        if (variant.exists(v => v.dobutsu || v.dobutsu4x4))
+          trans.lionCaptured.txt()
+        else trans.royalsLost.txt()
       case shogi.Status.BareKing    => trans.bareKing.txt()
       case shogi.Status.Check       => trans.check.txt()
       case shogi.Status.IllegalMove => trans.illegalMove.txt()

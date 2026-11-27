@@ -179,7 +179,16 @@ object DataForm {
   val minutesDefault = 60
 
   val validVariants =
-    List(Standard, Minishogi, Chushogi, Annanshogi, Kyotoshogi, Checkshogi, Dobutsu)
+    List(
+      Standard,
+      Minishogi,
+      Chushogi,
+      Annanshogi,
+      Kyotoshogi,
+      Checkshogi,
+      Dobutsu,
+      Dobutsu4x4,
+    )
 
   def guessVariant(from: String): Option[Variant] =
     validVariants.find { v =>

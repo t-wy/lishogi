@@ -93,6 +93,7 @@ final class RankingApi(
       kyotoshogi     <- topPerf(PerfType.Kyotoshogi.id, nb)
       checkshogi     <- topPerf(PerfType.Checkshogi.id, nb)
       dobutsu        <- topPerf(PerfType.Dobutsu.id, nb)
+      dobutsu4x4     <- topPerf(PerfType.Dobutsu4x4.id, nb)
     } yield Perfs.Leaderboards(
       realTime = realTime,
       correspondence = correspondence,
@@ -102,6 +103,7 @@ final class RankingApi(
       kyotoshogi = kyotoshogi,
       checkshogi = checkshogi,
       dobutsu = dobutsu,
+      dobutsu4x4 = dobutsu4x4,
     )
 
   object monthlyStableRanking {

@@ -37,7 +37,7 @@ export function renderBoard(ctrl: AnalyseCtrl): VNode {
   });
 }
 
-const noCheckHighlightVariants: VariantKey[] = ['chushogi', 'dobutsu'];
+const noCheckHighlightVariants: VariantKey[] = ['chushogi', 'dobutsu', 'dobutsu4x4'];
 export function makeConfig(ctrl: AnalyseCtrl): SgConfig {
   const d = ctrl.data;
   const variant = d.game.variant.key;

@@ -88,6 +88,7 @@ trait BaseConfig {
     shogi.variant.Kyotoshogi.id,
     shogi.variant.Checkshogi.id,
     shogi.variant.Dobutsu.id,
+    shogi.variant.Dobutsu4x4.id,
   )
   val aiVariants =
     List(
@@ -96,6 +97,7 @@ trait BaseConfig {
       shogi.variant.Kyotoshogi.id,
       shogi.variant.Checkshogi.id,
       shogi.variant.Dobutsu.id,
+      shogi.variant.Dobutsu4x4.id,
     )
 
   private val timeMin             = 0

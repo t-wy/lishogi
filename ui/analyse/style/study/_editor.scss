@@ -52,6 +52,10 @@ $board-width: calc(
     max-width: calc(100vh / 10 * 3 / 12 * 11 - #{uniboard.$hands-gap});
   }
 
+  &.main-v-dobutsu4x4 {
+    max-width: calc(100vh / 10 * 4 / 12 * 11 - #{uniboard.$hands-gap});
+  }
+
   .actions {
     grid-area: e-actions;
     font-size: 0.8em;
@@ -134,6 +138,14 @@ $board-width: calc(
 
       .spare {
         padding: 0 calc(#{uniboard.$hands-gap} / 4);
+      }
+    }
+
+    &.main-v-dobutsu4x4 {
+      grid-template-columns: 2fr 6fr 2fr;
+
+      .spare {
+        padding: 0 calc(#{uniboard.$hands-gap} / 6);
       }
     }
   }

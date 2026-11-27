@@ -57,6 +57,7 @@ final class RatingChartApi(
             Kyotoshogi,
             Checkshogi,
             Dobutsu,
+            Dobutsu4x4,
             Puzzle,
           ).map(_.key) ::: List(
             "ultraBullet",

@@ -81,6 +81,11 @@ function classes(color: string, role: string): string {
   }
 }
 
+function withDobutsu4x4(css: string): string {
+  if (!css.includes('.v-dobutsu')) return css;
+  return `${css},\n${css.replaceAll('.v-dobutsu', '.v-dobutsu4x4')}`;
+}
+
 // piece set name: [set classes]
 const pieceSetNameCls: Record<string, string> = {};
 
@@ -114,12 +119,12 @@ export function dobutsu(sourceDir: string, destDir: string): void {
         const piece = `${color === 'sente' ? '0' : '1'}${role}`;
         const file = path.join(sourceDir, pieceSet.name, `${piece}.${pieceSet.ext}`);
         const base64 = readImageAsBase64(file);
-        const cls = classes(color, roleDict[role]);
+        const cls = withDobutsu4x4(classes(color, roleDict[role]));
         return `${cls} {background-image:url('data:image/${types[pieceSet.ext]}${base64}')!important;}`;
       }),
     );
 
-    cssClasses.push(extraCss(pieceSet));
+    cssClasses.push(withDobutsu4x4(extraCss(pieceSet)));
     cssClasses.push(''); // trailing new line
 
     fs.writeFileSync(path.join(destDir, `${pieceSet.name}.css`), cssClasses.join('\n'));
@@ -133,14 +138,16 @@ export function dobutsu(sourceDir: string, destDir: string): void {
             const piece = `${color === 'sente' ? '0' : '1'}${role}${up}`;
             const file = path.join(sourceDir, pieceSet.name, `${piece}.${pieceSet.ext}`);
             const base64 = readImageAsBase64(file);
-            const cls = classesWithOrientation(color, roleDict[role], up.length !== 0);
+            const cls = withDobutsu4x4(
+              classesWithOrientation(color, roleDict[role], up.length !== 0),
+            );
             return `${cls} {background-image:url('data:image/${types[pieceSet.ext]}${base64}')!important;}`;
           }),
         ),
       )
       .filter(css => css !== '');
 
-    cssClasses.push(extraCss(pieceSet));
+    cssClasses.push(withDobutsu4x4(extraCss(pieceSet)));
     cssClasses.push(''); // trailing new line
 
     fs.writeFileSync(path.join(destDir, `${pieceSet.name}.css`), cssClasses.join('\n'));

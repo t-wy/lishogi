@@ -36,7 +36,8 @@ declare global {
     | 'annanshogi'
     | 'kyotoshogi'
     | 'checkshogi'
-    | 'dobutsu';
+    | 'dobutsu'
+    | 'dobutsu4x4';
 
   type Color = shogiops.Color;
 

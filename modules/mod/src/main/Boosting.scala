@@ -28,6 +28,7 @@ final class BoostingApi(
     variant.Kyotoshogi,
     variant.Checkshogi,
     variant.Dobutsu,
+    variant.Dobutsu4x4,
   )
 
   def getBoostingRecord(id: String): Fu[Option[BoostingRecord]] =

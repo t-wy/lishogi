@@ -149,6 +149,15 @@ coords {
           padding-right: calc(#{$edge-size} / 5);
         }
       }
+
+      &.v-dobutsu4x4 sg-hand-wrap {
+        height: calc((100% - #{$edge-size}) / 6 * 4);
+
+        sg-hand {
+          padding-left: calc(#{$edge-size} / 6);
+          padding-right: calc(#{$edge-size} / 6);
+        }
+      }
     }
 
     sg-promotion {

@@ -11,6 +11,7 @@ case class History(
     kyotoshogi: RatingsMap,
     checkshogi: RatingsMap,
     dobutsu: RatingsMap,
+    dobutsu4x4: RatingsMap,
     ultraBullet: RatingsMap,
     bullet: RatingsMap,
     blitz: RatingsMap,
@@ -38,6 +39,7 @@ case class History(
       case "kyotoshogi"     => kyotoshogi
       case "checkshogi"     => checkshogi
       case "dobutsu"        => dobutsu
+      case "dobutsu4x4"     => dobutsu4x4
       case _                => Nil
     }
 }
@@ -73,6 +75,7 @@ object History {
             kyotoshogi = ratingsMap("kyotoshogi"),
             checkshogi = ratingsMap("checkshogi"),
             dobutsu = ratingsMap("dobutsu"),
+            dobutsu4x4 = ratingsMap("dobutsu4x4"),
             ultraBullet = ratingsMap("ultraBullet"),
             bullet = ratingsMap("bullet"),
             blitz = ratingsMap("blitz"),

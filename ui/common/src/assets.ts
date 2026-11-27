@@ -70,7 +70,7 @@ const loadDobutsuPieceSprite = () =>
 export const loadPieceSpriteByVariant: (variant: VariantKey) => void = (variant: VariantKey) => {
   if (variant === 'chushogi') loadChushogiPieceSprite();
   else if (variant === 'kyotoshogi') loadKyotoshogiPieceSprite();
-  else if (variant === 'dobutsu') loadDobutsuPieceSprite();
+  else if (variant === 'dobutsu' || variant === 'dobutsu4x4') loadDobutsuPieceSprite();
 };
 
 export const loadPieceSpriteByVariants: (variants: VariantKey[]) => void = (
@@ -78,7 +78,7 @@ export const loadPieceSpriteByVariants: (variants: VariantKey[]) => void = (
 ) => {
   if (variants.includes('chushogi')) loadChushogiPieceSprite();
   if (variants.includes('kyotoshogi')) loadKyotoshogiPieceSprite();
-  if (variants.includes('dobutsu')) loadDobutsuPieceSprite();
+  if (variants.includes('dobutsu') || variants.includes('dobutsu4x4')) loadDobutsuPieceSprite();
 };
 
 export const loadScript = (src: string): Promise<void> =>

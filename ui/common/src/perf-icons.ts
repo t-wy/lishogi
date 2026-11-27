@@ -16,4 +16,5 @@ const perfIcons: Record<string, string> = {
   kyotoshogi: icons.kyotoshogi,
   checkshogi: icons.checkshogi,
   dobutsu: icons.dobutsu,
+  dobutsu4x4: icons.dobutsu,
 };

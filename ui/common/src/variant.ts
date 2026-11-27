@@ -12,6 +12,8 @@ export function variantToId(variant: VariantKey): number {
       return 6;
     case 'dobutsu':
       return 7;
+    case 'dobutsu4x4':
+      return 8;
     default:
       return 1;
   }
@@ -31,6 +33,8 @@ export function idToVariant(id: number | string): VariantKey {
       return 'checkshogi';
     case 7:
       return 'dobutsu';
+    case 8:
+      return 'dobutsu4x4';
     default:
       return 'standard';
   }

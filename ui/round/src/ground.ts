@@ -21,7 +21,7 @@ import type { RoundData } from './interfaces';
 import { firstPly, plyStep } from './round';
 import * as util from './util';
 
-const noCheckHighlightVariants: VariantKey[] = ['chushogi', 'dobutsu'];
+const noCheckHighlightVariants: VariantKey[] = ['chushogi', 'dobutsu', 'dobutsu4x4'];
 
 export function makeConfig(ctrl: RoundController): Config {
   const data = ctrl.data;

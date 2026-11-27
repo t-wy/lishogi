@@ -6,7 +6,7 @@ import { dasherCss, readImageAsBase64, types } from './util.js';
 
 const variantSelectors: Record<PieceSetVariant, string> = {
   standard: '',
-  dobutsu: '.v-dobutsu',
+  dobutsu: ':is(.v-dobutsu, .v-dobutsu4x4)',
   chushogi: '.v-chushogi',
   kyotoshogi: '.v-kyotoshogi',
 };

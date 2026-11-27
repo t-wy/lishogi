@@ -56,6 +56,6 @@ object embed {
   )(implicit config: EmbedConfig): Frag =
     if (variant.chushogi) chuPieceSprite(config.chuPieceSet)
     else if (variant.kyotoshogi) kyoPieceSprite(config.kyoPieceSet)
-    else if (variant.dobutsu) dobutsuPieceSprite(config.dobutsuPieceSet)
+    else if (variant.dobutsu || variant.dobutsu4x4) dobutsuPieceSprite(config.dobutsuPieceSet)
     else defaultPieceSprite(config.pieceSet)
 }

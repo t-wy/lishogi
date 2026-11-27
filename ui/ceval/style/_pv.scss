@@ -88,7 +88,7 @@
     background: theme.$c-bg-zebra;
     z-index: 3;
 
-    &:has(.v-dobutsu) {
+    &:has(.v-dobutsu, .v-dobutsu4x4) {
       width: 60%;
     }
 

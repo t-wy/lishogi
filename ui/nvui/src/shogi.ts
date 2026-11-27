@@ -23,6 +23,7 @@ const supportedVariants: VariantKey[] = [
   'kyotoshogi',
   'checkshogi',
   'dobutsu',
+  'dobutsu4x4',
 ];
 
 export function supportedVariant(key: VariantKey): boolean {

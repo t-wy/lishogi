@@ -268,6 +268,7 @@
 	<string name="kyotoshogi">Kyotoshogi</string>
 	<string name="checkshogi">Checkshogi</string>
 	<string name="dobutsu">Dobutsu</string>
+	<string name="dobutsu4x4">Dobutsu 4x4</string>
 	<string name="standardDescription" comment="No need to translate it literally, serves as short description of the variant">Standard rules of shogi</string>
 	<string name="minishogiDescription" comment="No need to translate it literally, serves as short description of the variant">Same rules as standard shogi, but played on a smaller 5x5 board</string>
 	<string name="chushogiDescription" comment="No need to translate it literally, serves as short description of the variant">The most popular historical variant of shogi played on a 12x12 board</string>
@@ -275,6 +276,7 @@
 	<string name="annanshogiDescription" comment="No need to translate it literally, serves as short description of the variant">Variant similar to standard shogi, where pieces move like friendly pieces behind them</string>
 	<string name="checkshogiDescription" comment="No need to translate it literally, serves as short description of the variant">Just like standard shogi, but first to check opponent's king wins</string>
 	<string name="dobutsuDescription" comment="No need to translate it literally, serves as short description of the variant">A beginner-friendly shogi variant on a very small board</string>
+	<string name="dobutsu4x4Description" comment="No need to translate it literally, serves as short description of the variant">Dobutsu played on a 4x4 board</string>
 	<string name="unlimited">Unlimited</string>
 	<string name="mode">Mode</string>
 	<string name="casual">Casual</string>

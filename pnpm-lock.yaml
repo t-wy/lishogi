@@ -179,6 +179,7 @@ catalogs:
 
 patchedDependencies:
   '@toast-ui/editor': 83bc06257ec2361c18bed3459d592ca1b001687ea2027d1443c53572de8fa272
+  shogiops@0.22.0: 075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44
 
 importers:
 
@@ -373,7 +374,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
 
   ui/analyse:
     dependencies:
@@ -412,7 +413,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -449,7 +450,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -539,7 +540,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -578,7 +579,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -605,7 +606,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -656,7 +657,7 @@ importers:
         version: link:../shogi
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -674,7 +675,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -698,7 +699,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -722,7 +723,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -767,7 +768,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
     devDependencies:
       '@types/canvas-confetti':
         specifier: ^1.9.0
@@ -819,7 +820,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -853,7 +854,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -883,7 +884,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -922,7 +923,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -946,7 +947,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -1005,7 +1006,7 @@ importers:
         version: 0.11.0
       shogiops:
         specifier: 'catalog:'
-        version: 0.22.0
+        version: 0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44)
       snabbdom:
         specifier: 'catalog:'
         version: 3.6.4
@@ -8777,7 +8778,7 @@ snapshots:
 
   shogiground@0.11.0: {}
 
-  shogiops@0.22.0:
+  shogiops@0.22.0(patch_hash=075878e969837f622688df3e3a63720dd0a06456956c0199a1d1304acbe3ad44):
     dependencies:
       '@badrap/result': 0.3.1
 

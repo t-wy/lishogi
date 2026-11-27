@@ -53,6 +53,7 @@ const styles: ChartPerf[] = [
   { color: '#DF5353', borderDash: shortDash, symbol: 'triangle', name: 'annanshogi' },
   { color: '#66558C', borderDash: shortDash, symbol: 'triangle', name: 'checkshogi' },
   { color: '#558c60ff', borderDash: shortDash, symbol: 'triangle', name: 'dobutsu' },
+  { color: '#2e8b57ff', borderDash: tinyDash, symbol: 'triangle', name: 'dobutsu4x4' },
   { color: '#0072B2', borderDash: longDash, symbol: 'rect', name: 'puzzle' },
 ];
 

@@ -329,4 +329,15 @@
       }
     }
   }
+
+  .main-board.v-dobutsu4x4 &.compact-layout {
+    @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
+      padding-bottom: calc((100% - #{uniboard.$hands-gap}) / 11 * 9 / 11 * 12);
+
+      .sg-wrap {
+        height: calc(100% / 9 * 4 / 6 * 11);
+        top: calc(100% / 9 * 4 / 6);
+      }
+    }
+  }
 }

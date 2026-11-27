@@ -64,6 +64,7 @@ trait SetupHelper { self: I18nHelper =>
         shogi.variant.Kyotoshogi,
         shogi.variant.Checkshogi,
         shogi.variant.Dobutsu,
+        shogi.variant.Dobutsu4x4,
       ).map(variantTuple(encodeId))
 
   def translatedVariantChoices(
@@ -76,6 +77,7 @@ trait SetupHelper { self: I18nHelper =>
       shogi.variant.Kyotoshogi,
       shogi.variant.Checkshogi,
       shogi.variant.Dobutsu,
+      shogi.variant.Dobutsu4x4,
     ).map(variantTuple(encode))
 
   def translatedBoardLayoutChoices(implicit lang: Lang) =

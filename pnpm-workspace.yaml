@@ -20,5 +20,6 @@ minimumReleaseAgeExclude:
 
 patchedDependencies:
   '@toast-ui/editor': patches/@toast-ui__editor.patch
+  shogiops@0.22.0: patches/shogiops@0.22.0.patch
 
 savePrefix: ''

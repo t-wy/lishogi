@@ -21,6 +21,7 @@ private object Mappings {
     V.Kyotoshogi.key,
     V.Checkshogi.key,
     V.Dobutsu.key,
+    V.Dobutsu4x4.key,
   )
   val boardApiVariantKeys      = text.verifying(boardApiVariants contains _)
   val time                     = of[Double].verifying(HookConfig validateTime _)

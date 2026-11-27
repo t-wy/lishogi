@@ -50,6 +50,16 @@
           11 * 4 / 12 * 11
       );
     }
+
+    &:has(.main-v-dobutsu4x4) {
+      --main-max-width: calc(
+        (
+            100vh - #{variables.$site-header-outer-height} - #{uniboard.$col1-uniboard-controls} -
+              #{uniboard.$hands-gap}
+          ) /
+          11 * 4 / 12 * 11
+      );
+    }
   }
 }
 
@@ -127,6 +137,19 @@
         minmax(math.div(uniboard.$col2-uniboard-table-min, 2), $files2k)
         minmax(0, calc(#{uniboard.$col2-uniboard-table-max} - #{$files4k}));
     }
+
+    &.main-v-dobutsu4x4 {
+      $files2k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 6 * 2 + 1rem);
+      $files4k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 6 * 4 + 2rem);
+
+      grid-template-columns:
+        var(--col2-uniboard-main-size) variables.$block-gap minmax(
+          math.div(uniboard.$col2-uniboard-table-min, 2),
+          $files2k
+        )
+        minmax(math.div(uniboard.$col2-uniboard-table-min, 2), $files2k)
+        minmax(0, calc(#{uniboard.$col2-uniboard-table-max} - #{$files4k}));
+    }
   }
 
   @include breakpoint.breakpoint(uniboard.$mq-col3-uniboard) {
@@ -167,6 +190,15 @@
     &.main-v-dobutsu {
       $files2k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 5 * 2 + 1rem);
       $files4k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 5 * 4 + 2rem);
+
+      grid-template-columns:
+        minmax(0, $files2k) variables.$block-gap var(--col3-uniboard-main-size)
+        variables.$block-gap minmax(0, $files2k);
+    }
+
+    &.main-v-dobutsu4x4 {
+      $files2k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 6 * 2 + 1rem);
+      $files4k: calc((var(--col2-uniboard-main-size) - #{uniboard.$hands-gap}) / 6 * 4 + 2rem);
 
       grid-template-columns:
         minmax(0, $files2k) variables.$block-gap var(--col3-uniboard-main-size)

@@ -130,7 +130,7 @@ trait AssetHelper { self: I18nHelper with SecurityHelper =>
   def variantPieceSprite(variant: shogi.variant.Variant)(implicit ctx: Context): Option[Frag] =
     if (variant.chushogi) chuPieceSprite.some
     else if (variant.kyotoshogi) kyoPieceSprite.some
-    else if (variant.dobutsu) dobutsuPieceSprite.some
+    else if (variant.dobutsu || variant.dobutsu4x4) dobutsuPieceSprite.some
     else none
 
   def spriteSvg(categ: String, key: String): Frag =

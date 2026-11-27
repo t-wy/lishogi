@@ -33,6 +33,11 @@
       max-width: 100vw;
     }
 
+    &:has(.main-v-dobutsu4x4) .round__app__board {
+      width: calc((#{$vertical-total}) / 6 * 4 / 12 * 11);
+      max-width: 100vw;
+    }
+
     // board with no hands can take more space
     &:has(.main-v-chushogi) {
       --main-max-width: calc((#{$vertical-total-no-hands}) / 12 * 11);

@@ -287,6 +287,7 @@ final class User(
                 "kyotoshogi"     -> leaderboards.kyotoshogi,
                 "checkshogi"     -> leaderboards.checkshogi,
                 "dobutsu"        -> leaderboards.dobutsu,
+                "dobutsu4x4"     -> leaderboards.dobutsu4x4,
               ),
             )
           },

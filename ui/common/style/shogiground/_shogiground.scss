@@ -42,6 +42,10 @@ sg-squares {
     grid-template: repeat(4, 1fr) / repeat(3, 1fr);
   }
 
+  .d-4x4 & {
+    grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+  }
+
   .d-5x5 & {
     grid-template: repeat(5, 1fr) / repeat(5, 1fr);
   }
@@ -128,6 +132,12 @@ piece {
     margin: calc(-50% / 11 * 12 / 3) calc(-50% / 3);
   }
 
+  .d-4x4 sg-board & {
+    width: calc(200% / 4);
+    height: calc(200% / 4);
+    margin: calc(-50% / 11 * 12 / 4) calc(-50% / 4);
+  }
+
   .d-5x5 sg-board & {
     width: calc(200% / 5);
     height: calc(200% / 5);
@@ -185,6 +195,11 @@ sg-square-over {
     height: calc(100% / 4);
   }
 
+  .d-4x4 & {
+    width: calc(100% / 4);
+    height: calc(100% / 4);
+  }
+
   .d-5x5 & {
     width: calc(100% / 5);
     height: calc(100% / 5);
@@ -222,6 +237,11 @@ sg-promotion {
 
     .d-3x4 & {
       width: calc(100% / 3);
+      height: calc(100% / 4);
+    }
+
+    .d-4x4 & {
+      width: calc(100% / 4);
       height: calc(100% / 4);
     }
 

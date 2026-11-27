@@ -16,6 +16,7 @@ const validAiVariantsKeys: VariantKey[] = [
   'kyotoshogi',
   'checkshogi',
   'dobutsu',
+  'dobutsu4x4',
 ];
 const validAiVariantsIds = validAiVariantsKeys.map(v => variantToId(v));
 export const aiVariantChoicesTranslated: [number, string][] = variantChoicesTranslated.filter(vt =>

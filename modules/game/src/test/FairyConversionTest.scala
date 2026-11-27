@@ -105,4 +105,13 @@ final class FairyConversionTest extends Specification {
     }
   }
 
+  "dobutsu4x4" in {
+    "sfen" in {
+      makeFairySfen(
+        shogi.variant.Dobutsu4x4,
+        shogi.variant.Dobutsu4x4.initialSfen,
+      ) must_== Some(Sfen("cgle/4/4/ELGC b -"))
+    }
+  }
+
 }

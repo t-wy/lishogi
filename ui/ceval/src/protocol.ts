@@ -12,6 +12,9 @@ import type { Config, Work } from './types';
 const minDepth = 6;
 const maxSearchPlies = 245;
 
+const isDobutsu = (variant: VariantKey): boolean =>
+  variant === 'dobutsu' || variant === 'dobutsu4x4';
+
 export class Protocol {
   public engineName: string | undefined;
   public config: Config | undefined;
@@ -100,7 +103,7 @@ export class Protocol {
             moves =
               this.work.variant === 'kyotoshogi'
                 ? fromFairyKyotoFormat(parts.slice(++i))
-                : this.work.variant === 'dobutsu'
+                : isDobutsu(this.work.variant)
                   ? fromFairyDobutsuFormat(parts.slice(++i))
                   : parts.slice(++i);
             // shouldn't happen
@@ -224,7 +227,7 @@ export class Protocol {
       const command =
         this.work.variant === 'kyotoshogi'
           ? toFairyKyotoFormat(sanitized.initialSfen, sanitized.moves)
-          : this.work.variant === 'dobutsu'
+          : isDobutsu(this.work.variant)
             ? toFairyDobutsuFormat(sanitized.initialSfen, sanitized.moves)
             : ['position sfen', sanitized.initialSfen, 'moves', ...sanitized.moves].join(' ');
       this.send(command);
@@ -256,7 +259,7 @@ export class Protocol {
     moves: Usi[];
   } {
     // fairy fails if opposite check occurs anywhere in the game
-    if (work.variant === 'dobutsu') {
+    if (isDobutsu(work.variant)) {
       const variant = work.variant;
       const pos = parseSfen(variant, work.initialSfen, false);
       if (!pos.isOk) return { initialSfen: work.initialSfen, moves: work.moves };

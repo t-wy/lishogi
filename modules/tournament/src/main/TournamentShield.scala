@@ -178,6 +178,12 @@ object TournamentShield {
           icon = Icons.dobutsu,
         )
 
+    case object Dobutsu4x4
+        extends Category(
+          of = Right(shogi.variant.Dobutsu4x4),
+          icon = Icons.dobutsu,
+        )
+
     val all: List[Category] = List(
       VeryFastShogi,
       FastShogi,
@@ -187,6 +193,7 @@ object TournamentShield {
       Kyotoshogi,
       Checkshogi,
       Dobutsu,
+      Dobutsu4x4,
     )
 
     def of(t: Tournament): Option[Category] = all.find(_ matches t)

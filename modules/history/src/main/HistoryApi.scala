@@ -41,6 +41,7 @@ final class HistoryApi(coll: Coll, userRepo: UserRepo, cacheApi: lila.memo.Cache
       game.variant.kyotoshogi.option("kyotoshogi"              -> perfs.kyotoshogi),
       game.variant.checkshogi.option("checkshogi"              -> perfs.checkshogi),
       game.variant.dobutsu.option("dobutsu"                    -> perfs.dobutsu),
+      game.variant.dobutsu4x4.option("dobutsu4x4"               -> perfs.dobutsu4x4),
       (isStd && game.hasClock).option("realTime"               -> perfs.realTime),
       (isStd && game.isCorrespondence).option("correspondence" -> perfs.correspondence),
     ).flatten.map { case (k, p) =>

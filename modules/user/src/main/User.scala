@@ -348,5 +348,6 @@ object User {
     PerfType.Kyotoshogi,
     PerfType.Checkshogi,
     PerfType.Dobutsu,
+    PerfType.Dobutsu4x4,
   )
 }
