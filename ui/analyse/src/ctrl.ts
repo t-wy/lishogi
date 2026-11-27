@@ -1034,6 +1034,9 @@ export default class AnalyseCtrl {
       this.practice = makePractice(this, 16);
     }
     this.setAutoShapes();
+    // On the static site ceval stays on when practice is left, so nothing else
+    // schedules a redraw. Refresh explicitly to hide the practice box.
+    if (this.opts.static) this.redraw();
   };
 
   restartPractice(): void {

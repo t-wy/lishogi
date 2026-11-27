@@ -527,22 +527,24 @@ sg-squares {
 }
 
 .v-dobutsu4x4 {
-  sg-board {
-    background-image: url('../images/boards/dobutsu4x4.svg');
+  // Stretch the Dōbutsu board art across the whole 4×4 wrap (hands included)
+  // instead of using the flat placeholder SVG.
+  .sg-wrap {
+    background-image: url('../images/boards/dobutsu.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    &.orientation-gote {
+      background-image: url('../images/boards/dobutsu_flip.png');
+    }
   }
 
-  .orientation-gote sg-board {
-    background-image: url('../images/boards/dobutsu4x4.svg');
-  }
-
-  @include breakpoint.breakpoint(uniboard.$mq-col2-uniboard) {
-    sg-hand {
-      background-image: url('../images/boards/dobutsu4x4.svg');
-    }
-
-    .orientation-gote sg-hand {
-      background-image: url('../images/boards/dobutsu4x4.svg');
-    }
+  sg-board,
+  sg-hand,
+  .orientation-gote sg-board,
+  .orientation-gote sg-hand {
+    background-image: none !important;
   }
 
   .coords-edge &.main-board .sg-wrap {

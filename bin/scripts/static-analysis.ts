@@ -89,9 +89,9 @@ function analysisPage(): string {
   ${stylesheet(asset('piece-css/kyotoshogi/ryoko_1kanji.css'), 'kyo-piece-sprite')}
   ${stylesheet(asset('piece-css/dobutsu/dobutsu.css'), 'dobutsu-piece-sprite')}
   ${stylesheet(asset(`css/analyse.free.${cssExt}.css`))}
-  <link rel="preload" href="${escapeHtml(asset('images/boards/dobutsu4x4.svg'))}" as="image">
+  <link rel="preload" href="${escapeHtml(asset('images/boards/dobutsu.png'))}" as="image">
 </head>
-<body class="wood coords-in" data-static="true"${
+<body class="wood coords-out" data-static="true"${
     isDev ? ' data-dev="true"' : ''
   } data-asset-url="." data-asset-version="static" data-theme="wood" data-board-theme="wood" data-piece-set="ryoko_1kanji" data-chu-piece-set="ryoko_1kanji" data-kyo-piece-set="ryoko_1kanji" data-dobutsu-piece-set="dobutsu" data-sound-set="shogi" data-clock-sound-set="system" data-notation="0" data-color-name="0">
   <div id="main-wrap">

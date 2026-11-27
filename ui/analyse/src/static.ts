@@ -1,3 +1,5 @@
+import { getPerfIcon } from 'common/perf-icons';
+import { i18n } from 'i18n';
 import { scalashogiCharPair } from 'shogiops/compat';
 import { initialSfen, makeSfen, parseSfen } from 'shogiops/sfen';
 import type { MoveOrDrop } from 'shogiops/types';
@@ -32,6 +34,31 @@ const variantNames: Record<string, string> = {
 
 function isVariantKey(value: string | undefined): value is Rules {
   return !!value && (variants as readonly string[]).includes(value);
+}
+
+// The analysis dropdown is rendered from data-icon attributes plus i18n text
+// on the normal site. The static shell has no server-rendered dropdown, so
+// restore the same labels and glyphs once the current variant is known.
+function selectorVariantName(key: Rules): string {
+  return key === 'standard' ? i18n('shogi') : i18n(key);
+}
+
+function syncVariantSelector(current: Rules): void {
+  const label = document.querySelector<HTMLElement>('.mselect__label span.text');
+  if (label) {
+    label.dataset.icon = getPerfIcon(current) ?? '';
+    const inner = label.querySelector<HTMLElement>('.inner');
+    if (inner) inner.textContent = selectorVariantName(current);
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('.mselect__list a').forEach(a => {
+    const key = a.getAttribute('href')?.split('/').pop();
+    if (!isVariantKey(key)) return;
+    a.dataset.icon = getPerfIcon(key) ?? '';
+    const inner = a.querySelector<HTMLElement>('.inner');
+    if (inner) inner.textContent = selectorVariantName(key);
+    a.classList.toggle('current', key === current);
+  });
 }
 
 function decodePosition(value: string): string {
@@ -184,6 +211,7 @@ export function buildStaticOpts(): AnalyseOpts {
   const params = new URLSearchParams(location.search);
   const parts = urlParts();
   const variantKey: Rules = isVariantKey(parts[0]) ? parts[0] : 'standard';
+  syncVariantSelector(variantKey);
   const pathSfen = parts.length > 1 ? decodePosition(parts.slice(1).join('/')) : '';
   const querySfen = params.get('sfen');
   const defaultSfen = initialSfen(variantKey);

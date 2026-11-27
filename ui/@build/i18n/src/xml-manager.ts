@@ -94,7 +94,10 @@ function dtsFile(rootDir: string, sourceI18n: I18nObj): string {
     .filter(([key]) => !takenKeys.has(key))
     .map(([key]) => key);
 
-  return `// Generated with ${path.relative(rootDir, import.meta.filename).split(path.sep).join('/')}
+  return `// Generated with ${path
+    .relative(rootDir, import.meta.filename)
+    .split(path.sep)
+    .join('/')}
 
 // biome-ignore format: Auto generated
 declare global {
