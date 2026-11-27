@@ -1,3 +1,4 @@
+import { assetUrl } from 'common/assets';
 import { prop } from 'common/common';
 import { isAndroid, isIOS, isIPad } from 'common/mobile';
 import { storedProp } from 'common/storage';
@@ -270,11 +271,16 @@ export default function (opts: CevalOpts): CevalCtrl {
       } else if (technology == 'hce') {
         const minMemory = 2048;
         const maxMemory = maxWasmPages(minMemory);
+        const fairyVersion = '4d4b393';
         worker = new ThreadedWasmWorker({
           baseName: 'stockfish',
           baseUrl: 'vendors/fairy-stockfish-nnue.wasm/',
           module: 'Stockfish',
-          version: '4d4b393',
+          version: fairyVersion,
+          variantsIniUrl: assetUrl('vendors/fairy-stockfish-nnue.wasm/variants.ini', {
+            sameDomain: true,
+            version: fairyVersion,
+          }),
           wasmMemory: sharedWasmMemory(fixedMemory() ? maxMemory : minMemory, maxMemory),
         });
       }

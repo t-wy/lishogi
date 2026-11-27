@@ -136,6 +136,43 @@ function indexPage(): string {
 `;
 }
 
+function serviceWorker(): string {
+  return `const isolationHeaders = [
+  ['Cross-Origin-Opener-Policy', 'same-origin'],
+  ['Cross-Origin-Embedder-Policy', 'require-corp'],
+  ['Cross-Origin-Resource-Policy', 'same-origin'],
+];
+
+self.addEventListener('install', () => self.skipWaiting());
+
+self.addEventListener('activate', event => {
+  event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('message', event => {
+  if (event.data === 'claim') event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('fetch', event => {
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    fetch(event.request).then(response => {
+      if (!response || response.type === 'opaque') return response;
+      const headers = new Headers(response.headers);
+      for (const [name, value] of isolationHeaders) headers.set(name, value);
+      return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers,
+      });
+    }),
+  );
+});
+`;
+}
+
 async function main(): Promise<void> {
   if (!(await exists(path.join(publicDir, 'js/lishogi.site.js')))) {
     throw new Error('UI assets are missing. Run `pnpm ui:build` first.');
@@ -153,6 +190,7 @@ async function main(): Promise<void> {
     fs.writeFile(path.join(outDir, 'analysis/index.html'), analysis),
     fs.writeFile(path.join(outDir, '404.html'), analysis),
     fs.writeFile(path.join(outDir, 'index.html'), indexPage()),
+    fs.writeFile(path.join(outDir, 'sw.js'), serviceWorker()),
   ]);
 
   console.log(`Wrote static analysis site to ${outDir}`);

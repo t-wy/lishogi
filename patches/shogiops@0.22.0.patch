@@ -150,6 +150,18 @@ index d4ceeb26be9462ce99d63c3567f249bceea08f11..925d90f77eabcfbb019fb18a836882e1
          return pos.validate(strict).map((_) => pos);
      }
      squareAttackers(square, attacker, _occupied) {
+diff --git a/dist/position/position.js b/dist/position/position.js
+--- a/dist/position/position.js
++++ b/dist/position/position.js
+@@ -43,7 +43,7 @@ export class Position {
+             moveNumber: (_d = setup.moveNumber) !== null && _d !== void 0 ? _d : this.moveNumber,
+             lastMoveOrDrop: 'lastMoveOrDrop' in setup ? setup.lastMoveOrDrop : this.lastMoveOrDrop,
+             lastLionCapture: 'lastLionCapture' in setup ? setup.lastLionCapture : this.lastLionCapture,
+-        });
++        }, this.rules);
+     }
+     // Doesn't consider safety of the king
+     illegalMoveDests(square) {
 diff --git a/dist/position/setup.d.ts b/dist/position/setup.d.ts
 index 1926e8f16563102dee66076b7a732a2ae0448e35..6dacd2deeb8c900962aa5eb1470cd6d3451b0630 100644
 --- a/dist/position/setup.d.ts

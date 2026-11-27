@@ -12,6 +12,9 @@ type WasmEngineModule = (opts: {
 interface Engine {
   addMessageListener(cb: (msg: string) => void): void;
   postMessage(msg: string): void;
+  FS?: {
+    writeFile(path: string, contents: string): void;
+  };
 }
 
 declare global {
@@ -53,6 +56,7 @@ interface ThreadedWasmWorkerOpts {
   module: 'YaneuraOu_K_P' | 'Stockfish';
   version: string;
   wasmMemory: WebAssembly.Memory;
+  variantsIniUrl?: string;
   downloadProgress?: (mb: number) => void;
   cache?: Cache;
 }
@@ -105,6 +109,14 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
         }
       }
 
+      const variantsIni = this.opts.variantsIniUrl
+        ? await fetch(this.opts.variantsIniUrl).then(res => {
+            if (!res.ok)
+              throw new Error(`Failed to load ${this.opts.variantsIniUrl}: ${res.status}`);
+            return res.text();
+          })
+        : undefined;
+
       // Load Emscripten module.
       await loadScript(
         assetUrl(`${this.opts.baseUrl + this.opts.baseName}.js`, { version, sameDomain: true }),
@@ -119,8 +131,16 @@ export class ThreadedWasmWorker extends AbstractWorker<ThreadedWasmWorkerOpts> {
         wasmMemory: this.opts.wasmMemory,
       });
 
+      if (variantsIni !== undefined) {
+        if (!engine.FS) throw new Error('Engine does not expose an Emscripten file system');
+        engine.FS.writeFile('/variants.ini', variantsIni);
+      }
+
       const protocol = this.getProtocol();
-      protocol.config = cfg;
+      protocol.config = {
+        ...cfg,
+        variantsPath: variantsIni !== undefined ? '/variants.ini' : undefined,
+      };
       engine.addMessageListener(protocol.received.bind(protocol));
       protocol.connected(msg => {
         console.info(`Engine <- ${msg}`);

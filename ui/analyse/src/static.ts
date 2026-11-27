@@ -86,6 +86,57 @@ export function makeStaticUrlsRelative(): void {
   };
 }
 
+const serviceWorkerReloadKey = 'lishogi.static.service-worker-reloaded';
+
+function serviceWorkerReloaded(): boolean {
+  try {
+    return sessionStorage.getItem(serviceWorkerReloadKey) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function markServiceWorkerReloaded(): void {
+  try {
+    sessionStorage.setItem(serviceWorkerReloadKey, '1');
+  } catch {
+    // Session storage may be unavailable; the reloading flag still prevents loops.
+  }
+}
+
+export async function registerStaticServiceWorker(): Promise<void> {
+  if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+
+  const isolated = () =>
+    (window as Window & { crossOriginIsolated?: boolean }).crossOriginIsolated === true &&
+    typeof SharedArrayBuffer === 'function';
+  if (isolated()) return;
+
+  const swUrl = new URL('sw.js', document.baseURI);
+  let reloading = false;
+  const reloadOnce = (force = false) => {
+    if (reloading || isolated() || serviceWorkerReloaded()) return;
+    if (!force && !navigator.serviceWorker.controller) return;
+    reloading = true;
+    markServiceWorkerReloaded();
+    location.reload();
+  };
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => reloadOnce());
+
+  try {
+    const registration = await navigator.serviceWorker.register(swUrl.href, {
+      scope: new URL('.', swUrl).href,
+    });
+    if (isolated()) return;
+    await navigator.serviceWorker.ready;
+    registration.active?.postMessage('claim');
+    setTimeout(() => reloadOnce(true), 300);
+  } catch (e) {
+    console.debug('static service worker unavailable:', e);
+  }
+}
+
 export function buildStaticOpts(): AnalyseOpts {
   const params = new URLSearchParams(location.search);
   const parts = urlParts();

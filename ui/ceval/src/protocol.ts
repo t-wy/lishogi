@@ -55,6 +55,7 @@ export class Protocol {
   received(command: string): void {
     const parts = command.trim().split(/\s+/g);
     if (parts[0] === 'usiok') {
+      if (this.config?.variantsPath) this.setOption('VariantPath', this.config.variantsPath);
       if (this.isYaneuraOu()) this.setOption('EnteringKingRule', 'CSARule27H');
       else this.setOption('USI_AnalyseMode', 'true');
       this.setOption('USI_Hash', this.config?.hashSize || 16);
@@ -202,7 +203,8 @@ export class Protocol {
       this.currentEval = undefined;
       this.expectedPvs = 1;
 
-      if (this.work.variant !== 'standard') this.setOption('USI_Variant', this.work.variant);
+      const variantChange =
+        this.work.variant !== 'standard' && this.setOption('USI_Variant', this.work.variant);
 
       const enteringKingRule = this.isYaneuraOu()
         ? this.work.enteringKingRule
@@ -217,7 +219,7 @@ export class Protocol {
         : false;
       const multiPvChange = this.setOption('MultiPV', this.work.multiPv);
 
-      if (threadChange || hashChange || enteringKingRuleChange || multiPvChange) {
+      if (variantChange || threadChange || hashChange || enteringKingRuleChange || multiPvChange) {
         this.reloading = true;
         this.isReady();
         return;

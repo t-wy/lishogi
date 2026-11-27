@@ -58,7 +58,9 @@ BASE_PATH=/lishogi pnpm static:analysis
 
 For a custom domain serving from `/`, use `BASE_PATH=/` or leave it unset. The workflow defaults to the repository name and lets a repository variable named `BASE_PATH` override it.
 
-The page keeps the usual `/analysis/<variant>/<sfen>?moves=<usi_list>` URL convention. `analysis/index.html` serves `/analysis/`, and `404.html` serves arbitrary analysis URLs on GitHub Pages while keeping the URL in the address bar. Server features such as cloud eval, notation import, study, chat and websocket updates are unavailable; local engine analysis may work in browsers that allow the required WASM threads.
+The page keeps the usual `/analysis/<variant>/<sfen>?moves=<usi_list>` URL convention. `analysis/index.html` serves `/analysis/`, and `404.html` serves arbitrary analysis URLs on GitHub Pages while keeping the URL in the address bar. Server features such as cloud eval, notation import, study, chat and websocket updates are unavailable.
+
+Local engine analysis works on static hosts through a same-origin service worker that supplies the COOP/COEP headers required by the threaded WASM engine. The first visit reloads once while the service worker takes control; later visits do not. Dōbutsu 4×4 uses a bundled `variants.ini` loaded through Fairy Stockfish's `VariantPath` option, so it can be analyzed by the same local engine.
 
 The included `.github/workflows/static-analysis.yml` builds `static-site/` on every push and deploys the default branch to GitHub Pages. It can also be started manually with `workflow_dispatch`. The workflow enables Pages through `actions/configure-pages` with `enablement: true`; alternatively, enable Pages in **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
 

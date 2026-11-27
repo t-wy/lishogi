@@ -30,7 +30,7 @@ async function main(): Promise<void> {
       ),
     );
 
-    const localJs: string[] = ['fipr', 'yaneuraou.k-p', 'typeahead'];
+    const localJs: string[] = ['fairy-stockfish-nnue.wasm', 'fipr', 'yaneuraou.k-p', 'typeahead'];
 
     await Promise.all(localJs.map(pkg => copyLocalPackage(pkg, baseDestFolder)));
 

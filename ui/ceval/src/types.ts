@@ -12,6 +12,7 @@ export interface Eval {
 export interface Config {
   threads: number;
   hashSize: number;
+  variantsPath?: string;
 }
 
 export interface Work {
