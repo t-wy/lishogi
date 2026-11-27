@@ -1,4 +1,6 @@
+import { scalashogiCharPair } from 'shogiops/compat';
 import { initialSfen, makeSfen, parseSfen } from 'shogiops/sfen';
+import type { MoveOrDrop } from 'shogiops/types';
 import { parseUsi } from 'shogiops/util';
 import { path as treePath } from 'tree';
 import type AnalyseCtrl from './ctrl';
@@ -54,8 +56,10 @@ function colorFromParam(value: string | null): Color | undefined {
   return undefined;
 }
 
-function nodeId(ply: number): string {
-  return Math.min(ply, 1295).toString(36).padStart(2, '0').slice(-2);
+// Tree paths identify a node by its id. It must depend on the move, not the
+// ply, or an alternative move after undoing resolves to the existing child.
+function nodeId(move: MoveOrDrop, rules: Rules): string {
+  return scalashogiCharPair(move, rules);
 }
 
 function player(color: Color) {
@@ -164,7 +168,7 @@ export function makeStaticSocketSend(getCtrl: () => AnalyseCtrl | undefined): So
       const position = parsed.value.play(move);
       const ply = treePath.size(data.path as Tree.Path) + 1;
       const node: Tree.Node = {
-        id: nodeId(ply),
+        id: nodeId(move, key),
         ply,
         sfen: makeSfen(position),
         usi: data.usi,
@@ -204,7 +208,7 @@ export function buildStaticOpts(): AnalyseOpts {
     if (!move || !position.isLegal(move)) break;
     position = position.play(move);
     treeParts.push({
-      id: nodeId(treeParts.length),
+      id: nodeId(move, variantKey),
       ply: treeParts.length,
       usi,
       sfen: makeSfen(position),
