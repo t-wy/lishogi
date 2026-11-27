@@ -112,6 +112,10 @@ export class Protocol {
               console.warn('Received', moves[0], 'for', this.work);
               moves = [];
             }
+            // Fairy can emit coordinates/usis which our 4x4 rules do not
+            // accept. Keep the PV at the first illegal move so notation and
+            // board arrows never receive an unusable move.
+            if (this.work.variant === 'dobutsu4x4') moves = this.legalUsis(this.work, moves);
             i = parts.length;
             break;
         }
@@ -254,6 +258,28 @@ export class Protocol {
 
   isComputing(): boolean {
     return !!this.work && !this.work.stopRequested;
+  }
+
+  private legalUsis(work: Work, usis: Usi[]): Usi[] {
+    const sanitized = this.sanitizeForEngine(work);
+    const pos = parseSfen(work.variant, sanitized.initialSfen, false);
+    if (pos.isErr) return [];
+
+    let position = pos.value;
+    for (const usi of sanitized.moves) {
+      const move = parseUsi(usi);
+      if (!move || !position.isLegal(move)) return [];
+      position = position.play(move);
+    }
+
+    const legal: Usi[] = [];
+    for (const usi of usis) {
+      const move = parseUsi(usi);
+      if (!move || !position.isLegal(move)) break;
+      position = position.play(move);
+      legal.push(usi);
+    }
+    return legal;
   }
 
   private sanitizeForEngine(work: Work): {

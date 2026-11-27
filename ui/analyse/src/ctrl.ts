@@ -1027,7 +1027,8 @@ export default class AnalyseCtrl {
   togglePractice = (): void => {
     if (this.practice || !this.ceval.possible) {
       this.practice = undefined;
-      if (this.ceval.enabled()) this.toggleCeval();
+      // Static analysis mirrors lishogi.org: leaving practice keeps ceval on.
+      if (this.ceval.enabled() && !this.opts.static) this.toggleCeval();
     } else {
       if (this.retro) this.toggleRetro();
       this.practice = makePractice(this, 16);
