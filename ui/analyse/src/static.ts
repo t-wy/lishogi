@@ -1,5 +1,7 @@
 import { initialSfen, makeSfen, parseSfen } from 'shogiops/sfen';
 import { parseUsi } from 'shogiops/util';
+import { path as treePath } from 'tree';
+import type AnalyseCtrl from './ctrl';
 import type { AnalyseData, AnalyseOpts } from './interfaces';
 
 type Rules = Parameters<typeof initialSfen>[0];
@@ -135,6 +137,43 @@ export async function registerStaticServiceWorker(): Promise<void> {
   } catch (e) {
     console.debug('static service worker unavailable:', e);
   }
+}
+
+// The static page has no analysis socket, so answer anaUsi locally instead of
+// dropping it. Without this the board moves visually but no tree node is added,
+// which stops ceval and practice after the first move.
+export function makeStaticSocketSend(getCtrl: () => AnalyseCtrl | undefined): Socket.Send {
+  return (type, data) => {
+    if (type !== 'anaUsi' || !data?.usi || typeof data.path !== 'string') return;
+    const ctrl = getCtrl();
+    if (!ctrl) return;
+
+    // Defer so socket.sendAnaUsi can install its retry timeout before the
+    // synthetic node response clears it.
+    queueMicrotask(() => {
+      const key: Rules = isVariantKey(data.variant)
+        ? data.variant
+        : isVariantKey(ctrl.data.game.variant.key)
+          ? ctrl.data.game.variant.key
+          : 'standard';
+      const parsed = parseSfen(key, data.sfen ?? ctrl.node.sfen, false);
+      if (parsed.isErr) return;
+      const move = parseUsi(data.usi);
+      if (!move || !parsed.value.isLegal(move)) return;
+
+      const position = parsed.value.play(move);
+      const ply = treePath.size(data.path as Tree.Path) + 1;
+      const node: Tree.Node = {
+        id: nodeId(ply),
+        ply,
+        sfen: makeSfen(position),
+        usi: data.usi,
+        children: [],
+        check: position.isCheck(),
+      };
+      ctrl.socket.receive('node', { node, path: data.path });
+    });
+  };
 }
 
 export function buildStaticOpts(): AnalyseOpts {
