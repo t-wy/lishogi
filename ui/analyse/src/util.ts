@@ -33,6 +33,10 @@ export function baseUrl() {
   return `${window.location.protocol}//${window.location.host}`;
 }
 
+export function absoluteUrl(url: string): string {
+  return url.startsWith('/') ? `${baseUrl()}${url}` : new URL(url, document.baseURI).href;
+}
+
 export function option(value: string, current: string | undefined, name: string): VNode {
   return h(
     'option',

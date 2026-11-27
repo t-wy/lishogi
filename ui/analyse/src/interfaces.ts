@@ -55,6 +55,7 @@ export interface AnalyseOpts {
   userId: string | null;
   mode: 'replay' | 'study' | 'analyse';
   embed: boolean;
+  static?: boolean;
   socketSend: Socket.Send;
   study?: any;
   tagTypes?: string;

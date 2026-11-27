@@ -323,7 +323,12 @@ export function init(): void {
     window.lishogi.sound.playOnce('new-pm');
   });
 
-  if ('serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window) {
+  if (
+    document.body.dataset.static !== 'true' &&
+    'serviceWorker' in navigator &&
+    'Notification' in window &&
+    'PushManager' in window
+  ) {
     try {
       const workerUrl = new URL(
         assetUrl(lishogiScriptPath('service-worker'), {
@@ -383,5 +388,6 @@ export function init(): void {
 }
 
 export function initSocket(): void {
+  if (document.body.dataset.static === 'true') return;
   if (!wsConnected()) wsConnect('/socket/v4', false);
 }

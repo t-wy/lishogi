@@ -10,7 +10,7 @@ import { parseUsi } from 'shogiops/util';
 import { ops as treeOps } from 'tree';
 import { renderTime } from './clocks';
 import type AnalyseCtrl from './ctrl';
-import { baseUrl } from './util';
+import { absoluteUrl } from './util';
 
 function makeKifTime(moveTime: number, totalTime: number): string {
   return `   (${renderTime(moveTime, false)}/${renderTime(totalTime, true)})`;
@@ -232,8 +232,7 @@ export function renderFullCsa(ctrl: AnalyseCtrl): string {
 }
 
 export function renderUrlUsiLine(ctrl: AnalyseCtrl): string {
-  return (
-    baseUrl() +
+  return absoluteUrl(
     analysis(
       ctrl.data.game.variant.key,
       ctrl.data.game.initialSfen ?? initialSfen(ctrl.data.game.variant.key),
@@ -243,6 +242,6 @@ export function renderUrlUsiLine(ctrl: AnalyseCtrl): string {
         .filter(n => !!n),
       ctrl.bottomColor(),
       ctrl.node.ply !== 0 ? ctrl.node.ply : undefined,
-    )
+    ),
   );
 }

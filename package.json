@@ -31,6 +31,7 @@
   "scripts": {
     "ui:build": "pnpm run --parallel build",
     "ui:build:watch": "pnpm run --parallel build:watch",
+    "static:analysis": "pnpm ui:build && tsx ./bin/scripts/static-analysis.ts",
     "ui:lint": "biome check && stylelint '**/*.scss' --cache --ignore-path .gitignore",
     "ui:lint:fix": "biome check --write && stylelint '**/*.scss' --cache --ignore-path .gitignore --fix",
     "ui:type-check": "pnpm -F './ui/*' -F './ui/@build/*' -F './bin' exec sh -c 'pwd && tsc --noEmit'",

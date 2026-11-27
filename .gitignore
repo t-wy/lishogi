@@ -12,6 +12,7 @@ project/target/
 # ui stuff
 /public/
 /public-prod/
+/static-site/
 node_modules/
 tsconfig.tsbuildinfo
 .stylelintcache

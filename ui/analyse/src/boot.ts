@@ -58,11 +58,13 @@ export function analysis(
 
   opts.initialPly = 'url';
   opts.$side = $('.analyse__side').clone();
-  opts.socketSend = wsConnect('/analysis/socket/v4', false, {
-    receive: (t: string, d: any) => {
-      ctrl?.socket.receive(t, d);
-    },
-  }).send;
+  opts.socketSend = opts.static
+    ? () => {}
+    : wsConnect('/analysis/socket/v4', false, {
+        receive: (t: string, d: any) => {
+          ctrl?.socket.receive(t, d);
+        },
+      }).send;
 
   ctrl = start(opts);
 

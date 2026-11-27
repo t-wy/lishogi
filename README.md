@@ -42,6 +42,26 @@ The web client is written in [TypeScript](https://www.typescriptlang.org/) and [
 
 Use [GitHub issues](https://github.com/WandererXII/lishogi/issues) for bug reports and feature requests.
 
+## Static analysis page
+
+The full site needs the Scala server, MongoDB, Redis and the websocket server, so it cannot run on GitHub Pages. A client-only analysis page can be built for static hosting:
+
+```sh
+pnpm static:analysis
+```
+
+The generated site is written to `static-site/`. Asset and navigation links are relative to a `<base>` tag, so the same output works at a domain root or under a GitHub Pages project path. Set the repository path as the base for a project site:
+
+```sh
+BASE_PATH=/lishogi pnpm static:analysis
+```
+
+For a custom domain serving from `/`, use `BASE_PATH=/` or leave it unset. The workflow defaults to the repository name and lets a repository variable named `BASE_PATH` override it.
+
+The page keeps the usual `/analysis/<variant>/<sfen>?moves=<usi_list>` URL convention. `analysis/index.html` serves `/analysis/`, and `404.html` serves arbitrary analysis URLs on GitHub Pages while keeping the URL in the address bar. Server features such as cloud eval, notation import, study, chat and websocket updates are unavailable; local engine analysis may work in browsers that allow the required WASM threads.
+
+The included `.github/workflows/static-analysis.yml` builds `static-site/` on every push and deploys the default branch to GitHub Pages. It can also be started manually with `workflow_dispatch`. The workflow enables Pages through `actions/configure-pages` with `enablement: true`; alternatively, enable Pages in **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
+
 ## Credits
 
 This code exists because of [ornicar](https://github.com/ornicar), and the whole [Lichess project](https://github.com/lichess-org/lila). And obviously thanks to the Lishogi community for supporting the project financially, reporting issues, contributing code and using the site!

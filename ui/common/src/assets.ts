@@ -6,7 +6,8 @@ interface AssetUrlOpts {
 
 export const assetUrl = (path: string, opts?: AssetUrlOpts): string => {
   opts = opts || {};
-  const baseUrl = opts.sameDomain ? '' : document.body.getAttribute('data-asset-url');
+  const staticBase = document.body.dataset.static === 'true' ? '.' : '';
+  const baseUrl = opts.sameDomain ? staticBase : document.body.getAttribute('data-asset-url');
   const version = document.body.getAttribute('data-asset-version');
   return `${baseUrl}/assets${opts.noVersion ? '' : `/_${version}`}/${path}`;
 };

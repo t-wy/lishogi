@@ -21,5 +21,6 @@ export async function getPackages(rootDir: string): Promise<Project[]> {
 }
 
 export function getPackageFromPath(pkgs: Project[], filepath: string): Project | undefined {
-  return pkgs.find(p => filepath.startsWith(`${p.rootDirRealPath}/`));
+  const normalizedPath = filepath.replace(/\\/g, '/');
+  return pkgs.find(p => normalizedPath.startsWith(`${p.rootDirRealPath.replace(/\\/g, '/')}/`));
 }

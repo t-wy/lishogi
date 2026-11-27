@@ -18,7 +18,7 @@ function main(opts: AnalyseOpts): AnalyseCtrl {
   }
 }
 
-function start(opts: AnalyseOpts): AnalyseCtrl {
+export function start(opts: AnalyseOpts): AnalyseCtrl {
   const element = document.querySelector('main.analyse') as HTMLElement;
 
   const ctrl = new makeCtrl(opts, redraw);
