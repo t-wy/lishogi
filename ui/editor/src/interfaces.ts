@@ -8,6 +8,7 @@ export interface EditorData {
   options: EditorOptions;
   pref: any;
   embed: boolean;
+  static?: boolean;
 }
 
 export interface EditorOptions {

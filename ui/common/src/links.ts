@@ -26,8 +26,11 @@ export function analysis(
 export function editor(variant: VariantKey, sfen: Sfen, color?: Color): string {
   const variantPath = variant !== 'standard' ? `/${variant}` : '';
   const orientationQuery = color && color !== 'sente' ? `?orientation=${color}` : '';
-  if (sfen === initialSfen(variant)) return `/editor${variantPath}${orientationQuery}`;
-  return `/editor${variantPath}/${encodeSfen(sfen)}${orientationQuery}`;
+  // On the static site a leading slash would escape the build-time <base href>
+  // (and can land on the root redirect to analysis), so keep it under the base.
+  const prefix = document.body.dataset.static === 'true' ? '.' : '';
+  if (sfen === initialSfen(variant)) return `${prefix}/editor${variantPath}${orientationQuery}`;
+  return `${prefix}/editor${variantPath}/${encodeSfen(sfen)}${orientationQuery}`;
 }
 
 export function setup(

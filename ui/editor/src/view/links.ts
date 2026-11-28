@@ -7,7 +7,10 @@ import type EditorCtrl from '../ctrl';
 import type { EditorState } from '../interfaces';
 
 export function links(ctrl: EditorCtrl, state: EditorState): VNode {
-  return h('div.links', [analysis(ctrl, state), continueWith(ctrl, state), study(ctrl, state)]);
+  // The static site can only link to the client-only analysis page. Creating a
+  // game or a study needs the Scala server, so hide those controls there.
+  const serverLinks = ctrl.data.static ? [] : [continueWith(ctrl, state), study(ctrl, state)];
+  return h('div.links', [analysis(ctrl, state), ...serverLinks]);
 }
 
 function analysis(ctrl: EditorCtrl, state: EditorState): VNode {

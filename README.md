@@ -42,9 +42,9 @@ The web client is written in [TypeScript](https://www.typescriptlang.org/) and [
 
 Use [GitHub issues](https://github.com/WandererXII/lishogi/issues) for bug reports and feature requests.
 
-## Static analysis page
+## Static analysis and editor pages
 
-The full site needs the Scala server, MongoDB, Redis and the websocket server, so it cannot run on GitHub Pages. A client-only analysis page can be built for static hosting:
+The full site needs the Scala server, MongoDB, Redis and the websocket server, so it cannot run on GitHub Pages. Client-only analysis and board editor pages can be built for static hosting:
 
 ```sh
 pnpm static:analysis
@@ -58,7 +58,7 @@ BASE_PATH=/lishogi pnpm static:analysis
 
 For a custom domain serving from `/`, use `BASE_PATH=/` or leave it unset. The workflow defaults to the repository name and lets a repository variable named `BASE_PATH` override it.
 
-The page keeps the usual `/analysis/<variant>/<sfen>?moves=<usi_list>` URL convention. `analysis/index.html` serves `/analysis/`, and `404.html` serves arbitrary analysis URLs on GitHub Pages while keeping the URL in the address bar. Server features such as cloud eval, notation import, study, chat and websocket updates are unavailable.
+The pages keep the usual `/analysis/<variant>/<sfen>?moves=<usi_list>` and `/editor/<variant>/<sfen>?orientation=<color>` URL conventions. `analysis/index.html` and `editor/index.html` serve their section roots, and `404.html` dispatches arbitrary analysis or editor URLs on GitHub Pages while keeping the URL in the address bar. Server features such as cloud eval, notation import, study, chat, creating games and websocket updates are unavailable; the editor links only to the local analysis page.
 
 Local engine analysis works on static hosts through a same-origin service worker that supplies the COOP/COEP headers required by the threaded WASM engine. The first visit reloads once while the service worker takes control; later visits do not. Dōbutsu 4×4 uses a bundled `variants.ini` loaded through Fairy Stockfish's `VariantPath` option, so it can be analyzed by the same local engine.
 
