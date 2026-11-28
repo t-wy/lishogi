@@ -294,6 +294,9 @@ export default class AnalyseCtrl {
   }
 
   turnColor(): Color {
+    // Static analysis can start from an arbitrary SFEN. Its side to move is
+    // not derivable from the root ply, which always assumes sente starts.
+    if (this.opts.static) return this.node.sfen.split(' ')[1] === 'w' ? 'gote' : 'sente';
     return plyColor(this.node.ply);
   }
 
