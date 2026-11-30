@@ -1,3 +1,4 @@
+import { setupHolodoriBoard } from 'common/holodori';
 import { prefs } from 'common/prefs';
 import { promote, roleToForsyth, unpromote } from 'common/shogiops';
 import { notationFiles, notationRanks } from 'shogi/notation';
@@ -79,6 +80,7 @@ export function makeConfig(ctrl: EditorCtrl): SgConfig {
       change: ctrl.onChange.bind(ctrl),
       select: ctrl.doubleClickPieceUpdate.bind(ctrl),
       insert(boardEls?: BoardElements, _handEls?: HandElements) {
+        setupHolodoriBoard(ctrl.shogiground.state, !!ctrl.options.holodori);
         if (!ctrl.data.embed && boardEls)
           resizeHandle(boardEls, ctrl.data.pref.resizeHandle, { visible: () => true });
       },

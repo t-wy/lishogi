@@ -56,6 +56,7 @@ export interface AnalyseOpts {
   mode: 'replay' | 'study' | 'analyse';
   embed: boolean;
   static?: boolean;
+  holodori?: boolean;
   socketSend: Socket.Send;
   study?: any;
   tagTypes?: string;

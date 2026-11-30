@@ -1,5 +1,6 @@
 import { loadPieceSpriteByVariant } from 'common/assets';
 import { defined, type Prop, prop } from 'common/common';
+import { withHolodori } from 'common/holodori';
 import { analysis, editor } from 'common/links';
 import { roleToForsyth } from 'common/shogiops';
 import { Shogiground } from 'shogiground';
@@ -261,11 +262,17 @@ export default class EditorCtrl {
   }
 
   makeAnalysisUrl(sfen: Sfen, orientation: Color = 'sente'): string {
-    return analysis(this.rules, sfen, undefined, orientation);
+    return withHolodori(
+      analysis(this.rules, sfen, undefined, orientation),
+      !!this.options.holodori,
+    );
   }
 
   makeEditorUrl(sfen: Sfen): string {
-    return this.data.baseUrl + editor(this.rules, sfen, this.bottomColor());
+    return withHolodori(
+      this.data.baseUrl + editor(this.rules, sfen, this.bottomColor()),
+      !!this.options.holodori,
+    );
   }
 
   bottomColor(): Color {

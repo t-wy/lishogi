@@ -1,4 +1,5 @@
 import { defined, notNull, requestIdleCallbackWithFallback } from 'common/common';
+import { isHolodoriVariant, rotateHolodoriPreviewBoard } from 'common/holodori';
 import { icons } from 'common/icons';
 import { roleToForsyth } from 'common/shogiops';
 import type { MaybeVNodes } from 'common/snabbdom';
@@ -513,15 +514,31 @@ function renderPvBoard(ctrl: ParentCtrl): VNode | undefined {
       visible: false,
     },
   };
+  const holodori = !!ctrl.holodori && isHolodoriVariant(instance.variant.key);
+  let stopRotation: (() => void) | undefined;
+  const rotatePreview = (elm: any): void => {
+    stopRotation?.();
+    stopRotation = undefined;
+    if (!holodori) return;
+    const boardEl = elm._sg?.state?.dom?.elements?.board?.board;
+    if (boardEl) stopRotation = rotateHolodoriPreviewBoard(boardEl as HTMLElement);
+  };
   const sgVNode = h(
     `div.mini-board.v-${instance.variant.key}`,
     h('div.sg-wrap', {
       hook: {
         insert: (vnode: any) => {
           vnode.elm._sg = window.Shogiground(sgConfig, { board: vnode.elm });
+          rotatePreview(vnode.elm);
         },
-        update: (vnode: any) => vnode.elm._sg.set(sgConfig),
-        destroy: (vnode: any) => vnode.elm._sg.destroy(),
+        update: (vnode: any) => {
+          vnode.elm._sg.set(sgConfig);
+          rotatePreview(vnode.elm);
+        },
+        destroy: (vnode: any) => {
+          stopRotation?.();
+          vnode.elm._sg.destroy();
+        },
       },
     }),
   );

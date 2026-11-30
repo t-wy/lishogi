@@ -120,6 +120,7 @@ export interface ParentCtrl {
   playUsi(usi: string): void;
   playUsiList(usiList: string[]): void;
   getOrientation(): Color;
+  holodori?: boolean;
   threatMode(): boolean;
   getNode(): Tree.Node;
   showComputer(): boolean;

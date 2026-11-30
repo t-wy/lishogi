@@ -1,3 +1,4 @@
+import { isHolodoriVariant } from 'common/holodori';
 import { initialSfen, makeSfen, parseSfen } from 'shogiops/sfen';
 import type { Rules } from 'shogiops/types';
 import type { EditorData } from './interfaces';
@@ -78,7 +79,10 @@ export function buildStaticOpts(): EditorData {
     baseUrl: '',
     sfen: makeSfen(parsed.unwrap()),
     variant,
-    options: { orientation },
+    options: {
+      orientation,
+      holodori: params.has('holodori') && isHolodoriVariant(variant),
+    },
     pref: {
       animation: 150,
       coords: 1,

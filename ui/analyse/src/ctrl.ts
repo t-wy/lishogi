@@ -4,6 +4,7 @@ import type { CevalCtrl, EvalMeta, NodeEvals } from 'ceval/types';
 import { isEvalBetter } from 'ceval/util';
 import { loadPieceSpriteByVariant } from 'common/assets';
 import { defined, type Prop, prop, requestIdleCallbackWithFallback } from 'common/common';
+import { withHolodori } from 'common/holodori';
 import { analysis } from 'common/links';
 import { getPerfIcon } from 'common/perf-icons';
 import { type StoredBooleanProp, storedProp } from 'common/storage';
@@ -288,6 +289,10 @@ export default class AnalyseCtrl {
     // required by ui/ceval
     return this.bottomColor();
   }
+  get holodori(): boolean {
+    // required by ui/ceval
+    return !!this.opts.holodori;
+  }
   getNode(): Tree.Node {
     // required by ui/ceval
     return this.node;
@@ -503,7 +508,10 @@ export default class AnalyseCtrl {
 
   changeSfen(sfen: Sfen): void {
     this.redirecting = true;
-    window.location.href = analysis(this.data.game.variant.key, sfen);
+    window.location.href = withHolodori(
+      analysis(this.data.game.variant.key, sfen),
+      !!this.opts.holodori,
+    );
   }
 
   // // to show relevant stuff immediately and not wait on addNode

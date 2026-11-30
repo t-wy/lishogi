@@ -13,6 +13,7 @@ export interface EditorData {
 
 export interface EditorOptions {
   orientation?: Color;
+  holodori?: boolean;
   onChange?: (sfen: string, variant: VariantKey, orientation: Color) => void;
 }
 

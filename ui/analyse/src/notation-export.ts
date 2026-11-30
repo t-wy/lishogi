@@ -1,4 +1,5 @@
 import { defined } from 'common/common';
+import { withHolodori } from 'common/holodori';
 import { analysis } from 'common/links';
 import { makeCsaHeader, makeCsaMoveOrDrop } from 'shogiops/notation/game/csa';
 import { makeKifHeader, makeKifMoveOrDrop } from 'shogiops/notation/game/kif';
@@ -232,16 +233,19 @@ export function renderFullCsa(ctrl: AnalyseCtrl): string {
 }
 
 export function renderUrlUsiLine(ctrl: AnalyseCtrl): string {
-  return absoluteUrl(
-    analysis(
-      ctrl.data.game.variant.key,
-      ctrl.data.game.initialSfen ?? initialSfen(ctrl.data.game.variant.key),
-      treeOps
-        .mainlineNodeList(ctrl.tree.root)
-        .map(n => n.usi || '')
-        .filter(n => !!n),
-      ctrl.bottomColor(),
-      ctrl.node.ply !== 0 ? ctrl.node.ply : undefined,
+  return withHolodori(
+    absoluteUrl(
+      analysis(
+        ctrl.data.game.variant.key,
+        ctrl.data.game.initialSfen ?? initialSfen(ctrl.data.game.variant.key),
+        treeOps
+          .mainlineNodeList(ctrl.tree.root)
+          .map(n => n.usi || '')
+          .filter(n => !!n),
+        ctrl.bottomColor(),
+        ctrl.node.ply !== 0 ? ctrl.node.ply : undefined,
+      ),
     ),
+    !!ctrl.opts.holodori,
   );
 }

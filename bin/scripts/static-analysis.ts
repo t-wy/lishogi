@@ -73,6 +73,8 @@ function script(src: string, defer = true): string {
   return `<script${defer ? ' defer' : ''} src="${escapeHtml(src)}"></script>`;
 }
 
+const holodoriScript = `<script>if(new URLSearchParams(location.search).has('holodori')&&/(analysis|editor)\\/(dobutsu4x4|dobutsu)(\\/|$)/.test(location.pathname)){document.body.classList.add('holodori');document.body.dataset.dobutsuPieceSet='holodori';var s=document.getElementById('dobutsu-piece-sprite');if(s)s.href=${jsString(asset('piece-css/dobutsu/holodori.css'))};}</script>`;
+
 // Embedded strings are written by document.write in the 404 fallback; escape
 // closing script tags so the inline dispatcher is not terminated early.
 function jsString(value: string): string {
@@ -129,6 +131,7 @@ function page(
   ${extraHead}
 </head>
 <body${bodyAttrs}>
+  ${holodoriScript}
 ${body}
   ${vendor}
   ${moduleScript}

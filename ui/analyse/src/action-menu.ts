@@ -1,4 +1,5 @@
 import { notEmpty } from 'common/common';
+import { withHolodori } from 'common/holodori';
 import { icons } from 'common/icons';
 import { editor, encodeSfen, setup } from 'common/links';
 import { modal } from 'common/modal';
@@ -203,7 +204,14 @@ export function view(ctrl: AnalyseCtrl): VNode {
             {
               attrs: {
                 href: d.userAnalysis
-                  ? editor(d.game.variant.key, ctrl.node.sfen, ctrl.shogiground.state.orientation)
+                  ? withHolodori(
+                      editor(
+                        d.game.variant.key,
+                        ctrl.node.sfen,
+                        ctrl.shogiground.state.orientation,
+                      ),
+                      !!ctrl.opts.holodori,
+                    )
                   : `/${d.game.id}/edit?sfen=${encodeSfen(ctrl.node.sfen, true)}&orientation=${ctrl.bottomColor()}`,
                 rel: 'nofollow',
                 target: ctrl.embed ? '_blank' : '',

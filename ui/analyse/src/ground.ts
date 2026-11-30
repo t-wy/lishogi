@@ -1,3 +1,4 @@
+import { setupHolodoriBoard } from 'common/holodori';
 import { prefs } from 'common/prefs';
 import {
   roleToForsyth,
@@ -94,6 +95,7 @@ export function makeConfig(ctrl: AnalyseCtrl): SgConfig {
         }
       },
       insert(boardEls?: sg.BoardElements, _handEls?: sg.HandElements) {
+        if (ctrl.opts.holodori) setupHolodoriBoard(ctrl.shogiground.state, true);
         if (!ctrl.embed && boardEls)
           resizeHandle(boardEls, ctrl.data.pref.resizeHandle, {
             ply: ctrl.node.ply,

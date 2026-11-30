@@ -1,3 +1,4 @@
+import { isHolodoriVariant } from 'common/holodori';
 import { getPerfIcon } from 'common/perf-icons';
 import { i18n } from 'i18n';
 import { scalashogiCharPair } from 'shogiops/compat';
@@ -211,6 +212,7 @@ export function buildStaticOpts(): AnalyseOpts {
   const params = new URLSearchParams(location.search);
   const parts = urlParts();
   const variantKey: Rules = isVariantKey(parts[0]) ? parts[0] : 'standard';
+  const holodori = params.has('holodori') && isHolodoriVariant(variantKey);
   syncVariantSelector(variantKey);
   const pathSfen = parts.length > 1 ? decodePosition(parts.slice(1).join('/')) : '';
   const querySfen = params.get('sfen');
@@ -290,6 +292,7 @@ export function buildStaticOpts(): AnalyseOpts {
     data,
     embed: false,
     static: true,
+    holodori,
     userId: null,
     socketVersion: 0,
     socketSend: () => {},
