@@ -182,6 +182,43 @@
   }
 }
 
+// Holodori rotates the whole wrap; JS sizes the unrotated wrap so its
+// rotated bounding box fills the normal board slot.
+.holodori .main-board {
+  .sg-wrap {
+    grid-template-rows: auto;
+    grid-template-areas: 'sg-hand-top sg-board sg-hand-bottom';
+    gap: 2vmin;
+  }
+
+  // In the unrotated frame the hand columns run vertically; after rotation
+  // those slots become the familiar row of square captured pieces.
+  sg-hand {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  sg-hp-wrap {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+
+    &::after {
+      transform: rotate(-90deg);
+      transform-origin: center;
+    }
+  }
+
+  &.v-dobutsu .sg-wrap {
+    grid-template-columns: 1fr 3fr 1fr;
+  }
+
+  &.v-dobutsu4x4 .sg-wrap {
+    grid-template-columns: 1fr 4fr 1fr;
+  }
+}
+
 .trad-layout .main-board {
   // this shrinks everything down - not sure...
   padding-bottom: calc((100% - 4vmin) / 43 * 25 * 12 / 11);

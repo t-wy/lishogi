@@ -81,11 +81,21 @@ function classes(color: string, role: string): string {
   }
 }
 
-// Holodori artwork already points the same way for both players, so the
-// sprite must stay tied to the piece's owner instead of swapping with board
-// orientation the way the traditional directional artwork does.
-function holodoriClasses(color: string, role: string): string {
+// Holodori artwork stays tied to the piece's owner instead of swapping with
+// board orientation. The asymmetric prawn pieces have a second, mirrored
+// artwork for the flipped board, selected through the orientation class.
+const holodoriFlippedRoles = new Set(['FU', 'TO']);
+
+function holodoriFallbackClasses(color: string, role: string): string {
   return `.v-dobutsu piece.${role}.${color}`;
+}
+
+function holodoriClasses(color: string, role: string, flipped: boolean): string {
+  const orientation = flipped ? 'gote' : 'sente';
+  const hand = (orientation === 'sente') === (color === 'sente') ? 'bottom' : 'top';
+  return `.v-dobutsu .sg-wrap.orientation-${orientation} piece.${role}.${color},
+.v-dobutsu .sg-hand-wrap.orientation-${orientation}.hand-${hand} piece.${role}.${color},
+.spare-${hand}.v-dobutsu piece.${role}.${color}`;
 }
 
 function withDobutsu4x4(css: string): string {
@@ -100,8 +110,9 @@ function withPseudoElement(css: string): string {
     .join(',\n');
 }
 
-// Holodori keeps both sides upright: the board is rotated by the page, so the
-// piece artwork is counter-rotated on a pseudo element. Hands are not rotated.
+// Holodori keeps both sides upright: the board wrap is rotated by the page,
+// including the captured hand pieces, so all artwork is counter-rotated on a
+// pseudo element. Editor spares live outside the wrap and remain unrotated.
 const holodoriBaseCss = dedent`
   .v-dobutsu piece,
   .v-dobutsu4x4 piece { background-image: none !important; }
@@ -116,8 +127,6 @@ const holodoriBaseCss = dedent`
     transform: rotate(-90deg);
     pointer-events: none;
   }
-  .v-dobutsu .sg-hand-wrap piece::after,
-  .v-dobutsu4x4 .sg-hand-wrap piece::after,
   .spare-bottom.v-dobutsu piece::after,
   .spare-top.v-dobutsu piece::after,
   .spare-bottom.v-dobutsu4x4 piece::after,
@@ -156,15 +165,27 @@ export function dobutsu(sourceDir: string, destDir: string): void {
     const cssClasses = holodori ? [holodoriBaseCss] : [];
     cssClasses.push(
       ...colors.flatMap(color =>
-        roles.map(role => {
-          const piece = `${color === 'sente' ? '0' : '1'}${role}`;
-          const file = path.join(sourceDir, pieceSet.name, `${piece}.${pieceSet.ext}`);
-          const base64 = readImageAsBase64(file);
-          const rawCls = holodori
-            ? holodoriClasses(color, roleDict[role])
-            : classes(color, roleDict[role]);
-          const cls = holodori ? withPseudoElement(withDobutsu4x4(rawCls)) : withDobutsu4x4(rawCls);
-          return `${cls} {background-image:url('data:image/${types[pieceSet.ext]}${base64}')!important;}`;
+        roles.flatMap(role => {
+          const prefix = color === 'sente' ? '0' : '1';
+          const root = roleDict[role];
+          const rule = (piece: string, rawCls: string): string => {
+            const file = path.join(sourceDir, pieceSet.name, `${piece}.${pieceSet.ext}`);
+            const base64 = readImageAsBase64(file);
+            const cls = holodori
+              ? withPseudoElement(withDobutsu4x4(rawCls))
+              : withDobutsu4x4(rawCls);
+            return `${cls} {background-image:url('data:image/${types[pieceSet.ext]}${base64}')!important;}`;
+          };
+
+          if (!holodori) return [rule(`${prefix}${role}`, classes(color, root))];
+
+          return [
+            rule(`${prefix}${role}`, holodoriFallbackClasses(color, root)),
+            rule(`${prefix}${role}`, holodoriClasses(color, root, false)),
+            ...(holodoriFlippedRoles.has(role)
+              ? [rule(`${prefix}${role}_`, holodoriClasses(color, root, true))]
+              : []),
+          ];
         }),
       ),
     );
