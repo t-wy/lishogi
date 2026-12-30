@@ -270,6 +270,7 @@ self.addEventListener('fetch', event => {
       });
     }),
   );
+});
 `;
 }
 
